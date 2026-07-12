@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kuiz Sejarah Tingkatan 4 — SMK Dato' Undang Musa Al-Haj</title>
+<style>
+:root{
+  --navy:#0d1f3c; --navy-2:#16305c; --gold:#c9a227; --gold-soft:#f0dfa0;
+  --maroon:#7a1f2b; --maroon-2:#a13140; --paper:#f7f4ec; --ink:#1a1a1a;
+  --muted:#6b6b6b; --line:#ded7c6; --ok:#1f7a4d; --no:#a1231f;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Georgia,"Times New Roman",serif;background:var(--paper);color:var(--ink);line-height:1.6;min-height:100vh}
+.wrap{max-width:980px;margin:0 auto;padding:0 20px}
+.sans{font-family:"Trebuchet MS",Arial,sans-serif}
+
+/* HEADER */
+header{background:linear-gradient(160deg,var(--navy) 0%,var(--navy-2) 100%);color:#fff;padding:30px 0 26px;border-bottom:5px solid var(--gold);position:relative;overflow:hidden}
+header::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border:1px solid rgba(201,162,39,.25);border-radius:50%}
+.eyebrow{font-family:"Trebuchet MS",Arial,sans-serif;letter-spacing:.22em;text-transform:uppercase;font-size:11px;color:var(--gold);font-weight:700;margin-bottom:8px}
+header h1{font-size:28px;line-height:1.2;font-weight:normal;letter-spacing:.5px}
+header h1 b{color:var(--gold-soft)}
+header p{margin-top:6px;font-size:14px;color:#c9d2e2;font-family:"Trebuchet MS",Arial,sans-serif}
+
+/* BAR IDENTITI + PROGRESS */
+.trackbar{background:var(--navy-2);border-bottom:1px solid rgba(255,255,255,.08);padding:11px 0;color:#fff}
+.trackbar .wrap{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.who{font-family:"Trebuchet MS",Arial,sans-serif;font-size:12px;color:#fff;background:rgba(255,255,255,.1);padding:5px 11px;border-radius:20px;white-space:nowrap}
+.who b{color:var(--gold-soft)}
+.pips{display:flex;gap:4px;flex:1;min-width:160px}
+.pip{flex:1;height:8px;border-radius:4px;background:rgba(255,255,255,.14);transition:background .3s}
+.pip.done{background:var(--gold)}
+.trackbar span.cnt{font-family:"Trebuchet MS",Arial,sans-serif;font-size:12px;letter-spacing:.06em;color:var(--gold-soft);white-space:nowrap}
+.mini{font-family:"Trebuchet MS",Arial,sans-serif;font-size:11px;background:none;border:1px solid rgba(255,255,255,.3);color:#c9d2e2;padding:5px 11px;border-radius:20px;cursor:pointer;letter-spacing:.05em}
+.mini:hover{border-color:var(--gold);color:var(--gold)}
+.sync{font-family:"Trebuchet MS",Arial,sans-serif;font-size:11px;padding:4px 10px;border-radius:20px;white-space:nowrap}
+.sync.on{background:rgba(31,122,77,.25);color:#8fe0b4}
+.sync.off{background:rgba(161,35,31,.25);color:#f0a9a6}
+.sync.wait{background:rgba(201,162,39,.2);color:var(--gold-soft)}
+
+/* TAB */
+.tabs{display:flex;gap:0;border-bottom:2px solid var(--line);margin:30px 0 24px}
+.tab{font-family:"Trebuchet MS",Arial,sans-serif;font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;background:none;border:none;padding:12px 20px;cursor:pointer;color:var(--muted);border-bottom:3px solid transparent;margin-bottom:-2px}
+.tab.sel{color:var(--navy);border-bottom-color:var(--maroon)}
+
+main{padding:0 0 70px}
+.page{display:none}
+.page.on{display:block}
+
+/* GATE */
+.gate{max-width:460px;margin:60px auto;background:#fff;border:1px solid var(--line);border-top:5px solid var(--gold);padding:30px}
+.gate h2{font-size:22px;color:var(--navy);font-weight:normal;margin-bottom:6px}
+.gate p{font-size:14.5px;color:var(--muted);margin-bottom:20px}
+label{display:block;font-family:"Trebuchet MS",Arial,sans-serif;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--maroon);margin-bottom:6px}
+input,select{width:100%;font-family:Georgia,serif;font-size:16px;padding:11px 13px;border:1px solid var(--line);background:#fbfaf6;margin-bottom:16px}
+input:focus,select:focus{outline:2px solid var(--navy);outline-offset:1px}
+
+/* INTRO + KAD BAB */
+.intro{background:#fff;border:1px solid var(--line);border-left:5px solid var(--maroon);padding:18px 22px;margin-bottom:26px}
+.intro h2{font-size:17px;color:var(--maroon);margin-bottom:6px}
+.intro ul{margin:8px 0 0 18px;font-size:14.5px;color:#3a3a3a}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(265px,1fr));gap:16px}
+.card{background:#fff;border:1px solid var(--line);padding:20px;transition:transform .18s,box-shadow .18s;display:flex;flex-direction:column}
+.card.open{cursor:pointer}
+.card.open:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(13,31,60,.12)}
+.card .num{font-family:"Trebuchet MS",Arial,sans-serif;font-size:11px;font-weight:700;letter-spacing:.18em;color:var(--gold);text-transform:uppercase}
+.card h3{font-size:18px;margin:6px 0 10px;color:var(--navy);line-height:1.3}
+.card .meta{font-family:"Trebuchet MS",Arial,sans-serif;font-size:12px;color:var(--muted);margin-top:auto}
+.card .state{display:inline-block;margin-top:12px;font-family:"Trebuchet MS",Arial,sans-serif;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:5px 10px;border-radius:3px}
+.state.lock{background:#eee;color:#999}
+.state.go{background:var(--maroon);color:#fff}
+.state.pass{background:var(--ok);color:#fff}
+.card.locked{opacity:.55;background:#faf8f3}
+.card.passed{border-top:4px solid var(--ok)}
+.card.active{border-top:4px solid var(--maroon)}
+.best{font-family:"Trebuchet MS",Arial,sans-serif;font-size:12px;color:var(--muted);margin-top:6px}
+
+/* KUIZ */
+.quiz{display:none;background:#fff;border:1px solid var(--line)}
+.quiz.on{display:block}
+.qhead{background:var(--navy);color:#fff;padding:18px 24px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.qhead h2{font-size:19px;font-weight:normal}
+.qhead .tag{font-family:"Trebuchet MS",Arial,sans-serif;font-size:11px;letter-spacing:.16em;color:var(--gold);text-transform:uppercase}
+.qbar{height:5px;background:#eee}
+.qbar i{display:block;height:100%;background:var(--gold);width:0;transition:width .3s}
+.qbody{padding:28px 26px}
+.qcount{font-family:"Trebuchet MS",Arial,sans-serif;font-size:12px;letter-spacing:.12em;color:var(--maroon);text-transform:uppercase;font-weight:700}
+.qtext{font-size:19px;margin:10px 0 20px;line-height:1.45}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{text-align:left;font-family:Georgia,serif;font-size:16px;background:#fbfaf6;border:1px solid var(--line);padding:13px 16px;cursor:pointer;display:flex;gap:12px;align-items:flex-start;line-height:1.4;transition:border-color .15s,background .15s}
+.opt:hover:not(:disabled){border-color:var(--navy);background:#fff}
+.opt b{font-family:"Trebuchet MS",Arial,sans-serif;font-size:12px;font-weight:700;background:var(--navy);color:#fff;width:22px;height:22px;flex:0 0 22px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin-top:2px}
+.opt.right{border-color:var(--ok);background:#eaf6ef}
+.opt.right b{background:var(--ok)}
+.opt.wrong{border-color:var(--no);background:#fbeceb}
+.opt.wrong b{background:var(--no)}
+.opt:disabled{cursor:default}
+.fb{margin-top:18px;padding:14px 16px;border-left:4px solid var(--gold);background:#fdf9ec;font-size:15px;display:none}
+.fb.on{display:block}
+.fb strong{display:block;font-family:"Trebuchet MS",Arial,sans-serif;font-size:12px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px}
+.fb.good strong{color:var(--ok)}
+.fb.bad strong{color:var(--no)}
+.qfoot{padding:0 26px 26px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.score{font-family:"Trebuchet MS",Arial,sans-serif;font-size:13px;color:var(--muted)}
+
+.btn{font-family:"Trebuchet MS",Arial,sans-serif;font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;background:var(--maroon);color:#fff;border:none;padding:12px 24px;cursor:pointer;border-radius:2px;transition:background .15s}
+.btn:hover{background:var(--maroon-2)}
+.btn.ghost{background:none;color:var(--navy);border:1px solid var(--line)}
+.btn.ghost:hover{background:#f0ece1}
+.btn.gold{background:var(--gold);color:var(--navy)}
+.btn.gold:hover{background:#dfb63a}
+.btn.wide{width:100%}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+
+/* KEPUTUSAN */
+.result{display:none;padding:38px 26px;text-align:center}
+.result.on{display:block}
+.ring{width:150px;height:150px;margin:0 auto 18px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;border:8px solid var(--maroon)}
+.ring.win{border-color:var(--ok)}
+.ring .big{font-size:40px;line-height:1;color:var(--navy)}
+.ring .small{font-family:"Trebuchet MS",Arial,sans-serif;font-size:12px;color:var(--muted);letter-spacing:.1em}
+.result h2{font-size:24px;color:var(--navy);margin-bottom:8px;font-weight:normal}
+.result p{color:#444;max-width:520px;margin:0 auto 20px;font-size:16px}
+.wronglist{text-align:left;max-width:640px;margin:24px auto 0;border-top:1px solid var(--line);padding-top:18px}
+.wronglist h4{font-family:"Trebuchet MS",Arial,sans-serif;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--maroon);margin-bottom:12px}
+.wrongitem{border-left:3px solid var(--no);padding:8px 0 8px 14px;margin-bottom:14px;font-size:15px}
+.wrongitem em{display:block;color:var(--ok);font-style:normal;margin-top:3px;font-size:14.5px}
+.actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:8px}
+
+/* PAPAN SKOR */
+.board-top{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.board-top h2{font-size:22px;color:var(--navy);font-weight:normal}
+.board-top .sub{font-family:"Trebuchet MS",Arial,sans-serif;font-size:12.5px;color:var(--muted)}
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+.chip{font-family:"Trebuchet MS",Arial,sans-serif;font-size:12px;font-weight:700;letter-spacing:.06em;padding:7px 14px;border:1px solid var(--line);background:#fff;cursor:pointer;border-radius:20px;color:var(--muted)}
+.chip.sel{background:var(--navy);color:#fff;border-color:var(--navy)}
+.tablewrap{background:#fff;border:1px solid var(--line);overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:640px}
+th{font-family:"Trebuchet MS",Arial,sans-serif;font-size:11px;letter-spacing:.1em;text-transform:uppercase;text-align:left;background:var(--navy);color:var(--gold-soft);padding:12px 14px;font-weight:700;white-space:nowrap}
+td{padding:12px 14px;border-bottom:1px solid #f0ece1;vertical-align:middle}
+tr:last-child td{border-bottom:none}
+tr.me td{background:#fdf9ec;font-weight:bold}
+.rank{font-family:"Trebuchet MS",Arial,sans-serif;font-weight:700;color:var(--muted);width:44px}
+.rank.top{color:var(--gold);font-size:17px}
+.bar{background:#eee;height:9px;border-radius:5px;overflow:hidden;min-width:90px}
+.bar i{display:block;height:100%;background:var(--gold)}
+.nm{white-space:nowrap}
+.kls{font-family:"Trebuchet MS",Arial,sans-serif;font-size:12px;color:var(--muted)}
+.empty{padding:40px 20px;text-align:center;color:var(--muted);font-size:15px}
+.note{font-family:"Trebuchet MS",Arial,sans-serif;font-size:12.5px;color:var(--muted);margin-top:12px;line-height:1.5}
+
+footer{background:var(--navy);color:#8fa0bd;text-align:center;padding:26px 20px;font-family:"Trebuchet MS",Arial,sans-serif;font-size:12px;border-top:4px solid var(--gold)}
+footer b{color:var(--gold-soft)}
+@media(max-width:600px){
+  header h1{font-size:22px}
+  .qtext{font-size:17px}
+  .qbody{padding:22px 18px}
+  .qfoot{padding:0 18px 22px}
+  .tab{padding:11px 13px;font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="eyebrow">SMK Dato' Undang Musa Al-Haj &middot; Panitia Sejarah</div>
+    <h1>Kuiz Interaktif <b>Sejarah Tingkatan 4</b></h1>
+    <p>Bab 1 hingga Bab 10 &middot; 20 soalan setiap bab &middot; Skor 20/20 untuk buka bab seterusnya</p>
+  </div>
+</header>
+
+<div class="trackbar" id="trackbar" style="display:none">
+  <div class="wrap">
+    <span class="who" id="who"></span>
+    <div class="pips" id="pips"></div>
+    <span class="cnt" id="progText"></span>
+    <span class="sync" id="syncChip"></span>
+    <button class="mini" id="switchBtn">Tukar nama</button>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+
+    <!-- GATE: NAMA & KELAS -->
+    <section class="page on" id="pgGate">
+      <div class="gate">
+        <h2>Pilih nama anda</h2>
+        <p>Markah dan kemajuan anda akan direkodkan untuk papan skor kelas.</p>
+        <label for="inKelas">Kelas</label>
+        <select id="inKelas"></select>
+        <label for="inNama">Nama</label>
+        <select id="inNama"></select>
+        <button class="btn wide" id="goBtn">Mula</button>
+        <div class="note" style="margin-top:14px">Nama anda tiada dalam senarai? Maklumkan kepada Cikgu Rabbani.</div>
+      </div>
+    </section>
+
+    <!-- BAB + PAPAN SKOR -->
+    <section class="page" id="pgApp">
+      <div class="tabs">
+        <button class="tab sel" data-tab="bab">Senarai Bab</button>
+        <button class="tab" data-tab="papan">Papan Skor Kelas</button>
+      </div>
+
+      <!-- TAB BAB -->
+      <div id="tabBab">
+        <div id="menu">
+          <div class="intro">
+            <h2>Cara main</h2>
+            <ul>
+              <li>Setiap bab ada <b>20 soalan</b> daripada Modul PdPc "Key Point" Sejarah Tingkatan 4.</li>
+              <li>Anda mesti dapat <b>20/20</b> untuk membuka bab berikutnya.</li>
+              <li>Soalan dan pilihan jawapan diacak setiap kali cubaan.</li>
+              <li>Setiap cubaan dihantar ke rekod cikgu secara automatik.</li>
+            </ul>
+          </div>
+          <div class="grid" id="grid"></div>
+        </div>
+
+        <section class="quiz" id="quiz">
+          <div class="qhead">
+            <div>
+              <div class="tag" id="qTag">Bab 1</div>
+              <h2 id="qTitle">Warisan Negara Bangsa</h2>
+            </div>
+            <button class="btn ghost" id="quitBtn">Keluar</button>
+          </div>
+          <div class="qbar"><i id="qFill"></i></div>
+          <div class="qbody" id="qBody">
+            <div class="qcount" id="qCount">Soalan 1 / 20</div>
+            <div class="qtext" id="qText"></div>
+            <div class="opts" id="qOpts"></div>
+            <div class="fb" id="qFb"></div>
+          </div>
+          <div class="qfoot" id="qFoot">
+            <div class="score" id="qScore">Betul: 0</div>
+            <button class="btn" id="nextBtn" disabled>Soalan seterusnya</button>
+          </div>
+          <div class="result" id="result"></div>
+        </section>
+      </div>
+
+      <!-- TAB PAPAN SKOR -->
+      <div id="tabPapan" style="display:none">
+        <div class="board-top">
+          <div>
+            <h2>Papan Skor Kelas</h2>
+            <div class="sub" id="boardSub">Memuatkan…</div>
+          </div>
+          <button class="btn ghost" id="refreshBtn">Muat semula</button>
+        </div>
+        <div class="filters" id="filters"></div>
+        <div class="tablewrap">
+          <table id="boardTable">
+            <thead>
+              <tr>
+                <th class="rank">#</th>
+                <th>Nama</th>
+                <th>Kelas</th>
+                <th>Kemajuan</th>
+                <th>Bab lulus</th>
+                <th>Jumlah skor</th>
+                <th>Cubaan</th>
+              </tr>
+            </thead>
+            <tbody id="boardBody"></tbody>
+          </table>
+        </div>
+        <div class="note" id="boardNote"></div>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <b>Kuiz Interaktif Sejarah Tingkatan 4</b><br>
+    Dibina oleh Cikgu Muhammad Rabbani &middot; SMK Dato' Undang Musa Al-Haj, Jelebu, Negeri Sembilan<br>
+    Kandungan soalan berdasarkan Modul PdPc "Key Point" Sejarah Tingkatan 4 sahaja.
+  </div>
+</footer>
+
+<script>
+/* ============================================================
+   ⚙️  TETAPAN CIKGU — ubah dua baris di bawah sahaja
+   ============================================================ */
+
+// 1) Tampal URL Web App Google Apps Script di sini (lihat PANDUAN.md)
+const API_URL = "https://script.google.com/macros/s/AKfycbxszQZmMdjkve0vcBonSCTiI9rcc2aQNq165fKb9ASWCCH3GY4cnejpf3AvzetfjbvO/exec";
+
+// 2) Senarai murid mengikut kelas. Tambah kelas baharu di sini bila perlu.
+//    Pelajar pilih kelas → pilih nama. Tiada taipan bebas, jadi rekod kekal konsisten.
+const MURID = {
+
+  "5 CEMERLANG": [
+    "AMIRUL HAKIMI BIN MOHD SHAHRIL",
+    "MUHAMAD ALIF FARISH BIN MOHD FAZLI",
+    "MUHAMMAD AMIERUL ZAFRAN BIN HARUN",
+    "MUHAMMAD ASHRAF MIKHAIL BIN ABDULLAH",
+    "MUHAMMAD DANIEL FITRI BIN MOHD FAIZUL",
+    "MUHAMMAD IFFAT MIFZAL BIN MUHAMMAD IZZAT",
+    "MUHAMMAD ISKANDAR DZULKARNAIN BIN MOHD ROZAIDI",
+    "NABILAH BINTI SARDI",
+    "NUR AFIZA ALYSHA BINTI ABDUL QAYYUM",
+    "NUR AIN QALESYA BINTI ABDUL RAHMAN",
+    "NUR ALYA NABIHAH BINTI MOHAMAD SAHIL",
+    "NUR AN NISA NABILA BINTI AHMAD ZAMZURI",
+    "NUR HAJRATUL INSYIRAH BINTI RAZIS",
+    "NUR HANIM IDAYU BINTI SHAMSUL",
+    "NUR HUSNA MADIHAH BINTI HASRUL",
+    "NURHIDAYAH BINTI ZAINUDDIN",
+    "NURUL ATHIRAH BINTI ABDULLAH",
+    "NURUL FARAHANA BINTI W R AHMAR",
+    "PUTERI NUR SYUHADAH BINTI MOHD HANAFFIAH",
+    "PUTRI ALIAH MAISARAH BINTI NORHISAM",
+    "PUTRI IMANATASYA BINTI ABDULLAH",
+    "PUTRI NURUL SYIFA SUHAIMI BINTI ABDUL HAFIZ",
+    "RABIATUL ADAWIAH BINTI MASNISHAM",
+    "SITI AISYAH BINTI ASMUNI",
+    "SITI NUR KARMILA IZZATI BINTI OMARZIN",
+    "SYED ABDUL RAHMAN BIN SYED MUHAMAD ZAHIR"
+  ]
+
+  // Contoh menambah kelas lain:
+  // ,"5 ARIF": ["NAMA PENUH SATU","NAMA PENUH DUA"]
+
+};
+
+const KELAS = Object.keys(MURID);
+
+/* ============================================================
+   BANK SOALAN — 10 BAB × 20 SOALAN
+   Sumber: Modul PdPc "Key Point" Sejarah Tingkatan 4 (Bab 1–10)
+   ============================================================ */
+const BANK = [
+{
+ t:"Warisan Negara Bangsa",
+ q:[
+ {s:"Siapakah tonggak utama kerajaan Alam Melayu yang dibantu para pembesar dan dianggap suci?",o:["Raja","Bendahara","Syahbandar","Laksamana"],a:0,e:"Raja ialah tonggak utama kerajaan, memperoleh ketaatan rakyat dan dianggap suci. Contoh: Raja Champa dikaitkan dengan Dewa Siva."},
+ {s:"Undang-undang apakah yang diamalkan oleh kerajaan Majapahit?",o:["Hukum Kanun Melaka","Kutara Manawa","Undang-Undang Laut Melaka","Undang-Undang 99 Perak"],a:1,e:"Kerajaan Majapahit mengamalkan undang-undang Kutara Manawa sebagai panduan pentadbiran kerajaan."},
+ {s:"Wilayah pengaruh kerajaan Funan meliputi kawasan berikut KECUALI:",o:["Sungai Mekong","Teluk Cam Ranh","Segenting Kra","Pulau Jawa"],a:3,e:"Wilayah pengaruh Funan merangkumi Sungai Mekong, Teluk Cam Ranh, selatan Myanmar dan Segenting Kra."},
+ {s:"Rakyat kerajaan Srivijaya membuktikan kesetiaan kepada raja melalui:",o:["Upacara persetiaan dan meminum air sumpah","Membayar ufti tahunan","Menghantar utusan ke China","Menyertai angkatan laut"],a:0,e:"Kesetiaan rakyat Srivijaya dibuktikan melalui upacara persetiaan dan meminum air sumpah."},
+ {s:"Ciri-ciri negara bangsa Kesultanan Melayu Melaka diwarisi daripada kerajaan Alam Melayu, iaitu:",o:["Angkor dan Champa","Funan dan Champa","Srivijaya dan Majapahit","Kedah Tua dan Gangga Negara"],a:1,e:"Ciri-ciri negara bangsa diasaskan oleh kerajaan Alam Melayu iaitu kerajaan Funan dan Champa."},
+ {s:"Rakyat Melaka terdiri daripada dua golongan utama, iaitu:",o:["Orang Melayu dan Orang Laut","Orang Melayu dan orang Jawa","Orang Laut dan orang Bugis","Orang Melayu dan orang India Muslim"],a:0,e:"Rakyat Melaka terdiri daripada orang Melayu dan Orang Laut yang menumpahkan taat setia kepada sultan."},
+ {s:"Kedaulatan Kesultanan Melayu Melaka diiktiraf oleh kerajaan Dinasti Ming melalui penghantaran utusan yang diketuai oleh:",o:["Cheng Ho","Kublai Khan","Sun Yat Sen","Marco Polo"],a:0,e:"Dinasti Ming menghantar utusan yang diketuai Laksamana Cheng Ho untuk mengeratkan hubungan China dengan Melaka."},
+ {s:"Dua undang-undang bertulis Kesultanan Melayu Melaka ialah:",o:["Hukum Kanun Melaka dan Undang-Undang Laut Melaka","Kutara Manawa dan Hukum Kanun Melaka","Undang-Undang 99 Perak dan Hukum Kanun Melaka","Undang-Undang Laut Melaka dan Kutara Manawa"],a:0,e:"Melaka mempunyai dua undang-undang bertulis: Hukum Kanun Melaka dan Undang-Undang Laut Melaka."},
+ {s:"Lambang kebesaran yang digunakan untuk mengesahkan arahan daripada sultan ialah:",o:["Nobat","Regalia","Cap mohor","Adat istiadat"],a:2,e:"Cap mohor digunakan untuk mengesahkan arahan daripada sultan."},
+ {s:"Sistem pentadbiran Kesultanan Melayu Melaka dikenali sebagai:",o:["Sistem Pembesar Empat Lipatan","Sistem Ahli","Sistem Kerah","Sistem Serah"],a:0,e:"Sistem Pembesar Empat Lipatan menjadikan pentadbiran Kesultanan Melayu Melaka lancar dan tersusun."},
+ {s:"Pembesar yang bertindak sebagai ketua pentadbir, ketua turus angkatan tentera dan pemangku sultan ialah:",o:["Temenggung","Laksamana","Bendahara","Penghulu Bendahari"],a:2,e:"Bendahara ialah ketua pentadbir, ketua turus angkatan tentera, penasihat sultan dan pemangku sultan."},
+ {s:"Siapakah pembesar yang bertanggungjawab mengutip cukai di pelabuhan?",o:["Syahbandar","Temenggung","Laksamana","Bendahara"],a:0,e:"Syahbandar bertugas mengutip cukai di pelabuhan Melaka."},
+ {s:"Tugas menjaga keselamatan kota Melaka dipikul oleh:",o:["Laksamana","Temenggung","Penghulu Bendahari","Syahbandar"],a:1,e:"Temenggung menjaga keselamatan kota Melaka."},
+ {s:"Berapakah bilangan fasal yang terkandung dalam Hukum Kanun Melaka?",o:["30 fasal","40 fasal","44 fasal","50 fasal"],a:2,e:"Hukum Kanun Melaka mengandungi 44 Fasal yang membincangkan pelbagai aspek."},
+ {s:"Fasal 26 Hukum Kanun Melaka menyatakan bahawa pernikahan memerlukan:",o:["Dua orang saksi","Empat orang saksi","Enam orang saksi","Lapan orang saksi"],a:1,e:"Fasal 26 menyatakan pernikahan memerlukan empat orang saksi; jika tidak cukup, memadai dua orang sahaja."},
+ {s:"Fasal 30 Hukum Kanun Melaka berkaitan aspek ekonomi menyatakan bahawa:",o:["Amalan riba diharamkan","Cukai pelabuhan ditetapkan","Perdagangan hamba dibenarkan","Orang asing dilarang berniaga"],a:0,e:"Fasal 30 menyatakan amalan riba diharamkan dalam urusan perniagaan."},
+ {s:"Undang-Undang Laut Melaka telah diperkenankan oleh:",o:["Sultan Muzaffar Shah","Sultan Mansur Shah","Sultan Mahmud Shah","Sultan Alauddin Riayat Shah"],a:2,e:"Undang-Undang Laut Melaka diusahakan oleh Nakhoda Jenal, Nakhoda Diri dan Nakhoda Sahak serta diperkenankan oleh Sultan Mahmud Shah."},
+ {s:"Menurut Fasal 13.1 Undang-Undang Laut Melaka, nakhoda diberikan keutamaan untuk berniaga selama:",o:["Dua hari","Tiga hari","Empat hari","Tujuh hari"],a:2,e:"Fasal 13.1 menyatakan nakhoda perlu diberikan keutamaan untuk berniaga selama empat hari."},
+ {s:"Hubungan saling berkait antara rakyat dengan sultan dan pembesar adalah selaras dengan konsep:",o:["Waadat","Daulat","Tulah","Ufti"],a:0,e:"Konsep waadat bermaksud perjanjian antara rakyat dengan pemerintah."},
+ {s:"Pembesar mengutip hasil melalui sistem serah dan membekalkan tenaga tentera melalui sistem:",o:["Ufti","Kerah","Cukai","Naungan"],a:1,e:"Pembesar membekalkan tenaga tentera melalui sistem kerah, dan mengutip hasil melalui sistem serah."}
+ ]
+},
+{
+ t:"Kebangkitan Nasionalisme",
+ q:[
+ {s:"Menurut Hans Kohn, nasionalisme ialah satu gerakan yang meletakkan:",o:["Kesetiaan seseorang hanya kepada negara atau bangsanya","Kesetiaan kepada raja semata-mata","Kepentingan agama mengatasi negara","Kepentingan ekonomi sebagai keutamaan"],a:0,e:"Hans Kohn — nasionalisme ialah satu gerakan yang meletakkan kesetiaan seseorang hanya kepada negara atau bangsanya."},
+ {s:"Tokoh yang menyatakan \"Kita hendak menzahirkan suatu bangsa yang lebih tegap dan kuat\" ialah:",o:["Dr. Burhanuddin al-Helmi","Dato' Onn Jaafar","Hans Kohn","Dr. R. Suntharalingam"],a:1,e:"Dato' Onn Jaafar menyatakan hasrat menzahirkan suatu bangsa yang lebih tegap dan kuat."},
+ {s:"Dr. Burhanuddin al-Helmi menegaskan bahawa perjuangan menentang penjajah memerlukan persatuan dan perpaduan yang kuat, iaitu:",o:["National Fronts","Melayu Raya","Pan-Islamisme","Gerakan Islah"],a:0,e:"Dr. Burhanuddin al-Helmi menyebut keperluan persatuan dan perpaduan yang kuat, iaitu National Fronts."},
+ {s:"Revolusi Keagungan (Glorious Revolution) berlaku di England pada tahun:",o:["1688","1776","1789","1857"],a:0,e:"Revolusi Keagungan (Glorious Revolution) 1688 di England ialah nasionalisme antiraja."},
+ {s:"Dokumen penting yang digubal hasil daripada Revolusi Keagungan ialah:",o:["Magna Carta","Bill of Rights","The Social Contract","Perisytiharan Kemerdekaan"],a:1,e:"Bill of Rights digubal berikutan Revolusi Keagungan di England."},
+ {s:"Slogan \"tiada cukai tanpa perwakilan\" dilaungkan semasa:",o:["Revolusi Perancis","Revolusi Amerika","Revolusi Keagungan","Revolusi China"],a:1,e:"Slogan itu dilaungkan dalam Revolusi Amerika kerana tiada wakil Amerika dalam Parlimen British."},
+ {s:"Perisytiharan Kemerdekaan Amerika pada Julai 1776 telah ditulis oleh:",o:["George Washington","Thomas Jefferson","Woodrow Wilson","Abraham Lincoln"],a:1,e:"Kongres meluluskan Perisytiharan Kemerdekaan Amerika yang ditulis oleh Thomas Jefferson pada bulan Julai 1776."},
+ {s:"Buku The Social Contract yang mengemukakan keunggulan suara rakyat ditulis oleh:",o:["Voltaire","Jean Jacques Rousseau","Karl Marx","John Locke"],a:1,e:"Rousseau menulis The Social Contract yang mengemukakan keunggulan suara rakyat (hasrat umum)."},
+ {s:"Golongan revolusi Perancis telah menggempur penjara berikut untuk membebaskan tahanan politik:",o:["Bastille","Versailles","Louvre","Tuileries"],a:0,e:"Golongan revolusi menggempur penjara Bastille dan membebaskan tahanan politik."},
+ {s:"Nasionalisme di India bertitik tolak daripada peristiwa:",o:["Dahagi 1857","Revolusi Thai 1932","Pemberontakan Saya San","Revolusi China 1911"],a:0,e:"Nasionalisme di India bertitik tolak daripada kebangkitan rakyat tempatan dalam Dahagi 1857."},
+ {s:"Indian National Congress (INC) ditubuhkan pada tahun:",o:["1885","1892","1906","1911"],a:0,e:"INC dibentuk pada tahun 1885, manakala Liga Muslim ditubuhkan pada tahun 1906."},
+ {s:"Ideologi perjuangan Dr. Sun Yat Sen yang menjadi asas Revolusi China 1911 ialah:",o:["San Min Chu-i (Tiga Prinsip Rakyat)","Pan-Islamisme","Bushido","Marxisme"],a:0,e:"Dr. Sun Yat Sen mengemukakan Tiga Prinsip Rakyat (San Min Chu-i) sebagai ideologi perjuangan."},
+ {s:"Gerakan Pan-Islamisme yang menubuhkan kumpulan al-Urwah al-Wuthqa pada tahun 1883 dipelopori oleh:",o:["Sheikh Muhammad Abduh","Sayyid Jamal al-Din al-Afghani","Syed Sheikh al-Hadi","Sheikh Muhammad Tahir Jalaluddin"],a:1,e:"Pada tahun 1883, Sayyid Jamal al-Din al-Afghani menubuhkan al-Urwah al-Wuthqa."},
+ {s:"Gerakan pemulihan Jepun pada tahun 1868 dilancarkan oleh:",o:["Maharaja Hirohito","Maharaja Mikado Meiji","Jeneral Tojo","Maharaja Taisho"],a:1,e:"Maharaja Mikado Meiji (1868) melancarkan gerakan pemulihan Jepun; semangat bushido menjadi asas nasionalisme."},
+ {s:"Andres Bonifacio di Filipina telah menubuhkan gerakan revolusioner bernama:",o:["Liga Filipina","Katipunan","Parti Nasionalis","Kalayaan"],a:1,e:"Andres Bonifacio menubuhkan Katipunan, gerakan revolusioner untuk memperoleh kemerdekaan Filipina melalui revolusi."},
+ {s:"Persatuan Belia Buddha di Burma ditubuhkan pada tahun 1906 untuk:",o:["Mengekalkan tradisi Buddha, pendidikan dan kebudayaan Burma","Menentang Jepun","Menuntut penubuhan universiti","Menyebarkan idea komunisme"],a:0,e:"Persatuan Belia Buddha ditubuhkan pada tahun 1906 untuk mengekalkan tradisi Buddha, pendidikan dan kebudayaan Burma."},
+ {s:"Gerakan nasionalisme di Indonesia berkisarkan isu pendidikan yang dipelopori oleh:",o:["Soekarno","Raden Adjeng Kartini","Muhammadiyah","Mohammad Hatta"],a:1,e:"Nasionalisme di Indonesia berkisarkan isu pendidikan yang dipelopori oleh Raden Adjeng Kartini."},
+ {s:"Revolusi Thai pada tahun 1932 telah menamatkan:",o:["Penjajahan British di Thailand","Pemerintahan raja berkuasa mutlak","Pemerintahan tentera Jepun","Sistem feudal di Thailand"],a:1,e:"Pada 1932, Revolusi Thai menamatkan pemerintahan raja berkuasa mutlak."},
+ {s:"Novel Putera Gunung Tahan yang menyindir penjajah dihasilkan oleh:",o:["Harun Aminurrashid","Abdul Rahim Kajai","Ishak Haji Muhammad","Abdullah Sidek"],a:2,e:"Putera Gunung Tahan dan Anak Mat Lela Gila dikarang oleh Ishak Haji Muhammad (Pak Sako)."},
+ {s:"Antara kesan perkembangan nasionalisme dari aspek politik ialah British memperkenalkan:",o:["Dasar desentralisasi","Dasar pecah dan perintah","Sistem Ahli","Malayan Union"],a:0,e:"British memperkenalkan dasar desentralisasi, iaitu cuba mengembalikan kuasa sultan, residen dan Majlis Mesyuarat Negeri."}
+ ]
+},
+{
+ t:"Konflik Dunia dan Pendudukan Jepun di Negara Kita",
+ q:[
+ {s:"Enakmen Undang-Undang Islam yang diperkenalkan British untuk membendung gerakan Islah diperkenalkan pada tahun:",o:["1900","1904","1914","1920"],a:1,e:"British memperkenalkan Enakmen Undang-Undang Islam 1904 yang dipersetujui Raja-raja Melayu."},
+ {s:"Perang Dunia Pertama berlaku pada tahun:",o:["1914 – 1918","1918 – 1922","1939 – 1945","1941 – 1945"],a:0,e:"Perang Dunia Pertama berlaku pada tahun 1914 hingga 1918."},
+ {s:"Negara anggota Pakatan Bertiga dalam Perang Dunia Pertama ialah:",o:["Jerman, Itali dan Jepun","Britain, Perancis dan Rusia","Jerman, Austria-Hungary dan Bulgaria","Amerika Syarikat, Britain dan Jepun"],a:1,e:"Pakatan Bertiga terdiri daripada Britain, Perancis dan Rusia, disokong Serbia, Itali, Romania, Portugal dan Greece."},
+ {s:"Kemuncak tercetusnya Perang Dunia Pertama ialah pembunuhan:",o:["Archduke Ferdinand dan isterinya Sophie","Raja Louis XVI","Vladimir Lenin","Kaiser Wilhelm"],a:0,e:"Putera Mahkota Austria-Hungary, Archduke Ferdinand dan isterinya, Sophie dibunuh oleh seorang pemuda Serbia."},
+ {s:"Deklarasi 14 Perkara yang mencadangkan penentuan nasib negara oleh rakyat dikemukakan oleh:",o:["Woodrow Wilson","Winston Churchill","Franklin Roosevelt","Vladimir Lenin"],a:0,e:"Persidangan Damai Paris (18 Januari 1919) melahirkan Deklarasi 14 Perkara Woodrow Wilson."},
+ {s:"Perjanjian Versailles ditandatangani antara Pakatan Bertiga dengan Jerman pada:",o:["18 Januari 1919","28 Jun 1919","11 November 1918","1 September 1939"],a:1,e:"Perjanjian Versailles ditandatangani antara Pakatan Bertiga dengan Jerman pada 28 Jun 1919."},
+ {s:"Selepas Perang Dunia Pertama, kerajaan komunis pertama di dunia terbentuk di Rusia di bawah pimpinan:",o:["Joseph Stalin","Karl Marx","Vladimir Lenin","Mustafa Kemal Ataturk"],a:2,e:"Di Rusia, kerajaan komunis pertama di dunia terbentuk di bawah pimpinan Vladimir Lenin."},
+ {s:"Ideologi fasisme di Itali dipimpin oleh:",o:["Adolf Hitler","Benito Mussolini","Joseph Stalin","Winston Churchill"],a:1,e:"Fasisme dipimpin oleh Benito Mussolini dan parti Fasis, menguasai kerajaan Itali pada tahun 1922."},
+ {s:"Kuasa Paksi dalam Perang Dunia Kedua terdiri daripada:",o:["Jerman, Itali dan Jepun","Britain, Amerika Syarikat dan Perancis","Jerman, Rusia dan Itali","Jepun, China dan Korea"],a:0,e:"Kuasa Paksi ialah Jerman, Itali dan Jepun; Kuasa Bersekutu ialah Britain, Amerika Syarikat, Perancis dan Rusia."},
+ {s:"Serangan Jerman ke atas Rusia dikenali sebagai:",o:["Blitzkrieg","Operasi Barbarossa","Operasi D-Day","Operasi Semut"],a:1,e:"Jerman melancarkan Operasi Barbarossa bagi menawan Rusia setelah menguasai Eropah Barat."},
+ {s:"Operasi \"D-Day\", iaitu pendaratan tentera Bersekutu di Normandy, Perancis berlaku pada bulan:",o:["September 1939","Jun 1941","Jun 1944","Ogos 1945"],a:2,e:"Kejayaan operasi \"D-Day\" ialah pendaratan tentera Bersekutu di Normandy, Perancis pada bulan Jun 1944."},
+ {s:"Perang Dunia Kedua di Asia Pasifik bermula dengan serangan Jepun ke atas:",o:["Tanah Melayu dan Pearl Harbour, Hawaii","Singapura dan Hong Kong","Filipina dan Guam","Sarawak dan Sabah"],a:0,e:"Serangan Jepun terhadap Tanah Melayu dan Pearl Harbour, Hawaii menandakan permulaan Perang Dunia Kedua di Asia Pasifik."},
+ {s:"Tujuan Jepun menyerang Pearl Harbour adalah untuk:",o:["Melumpuhkan armada laut Amerika Syarikat di Pasifik","Menawan Hawaii sebagai tanah jajahan","Menguasai sumber minyak Amerika","Membalas dendam terhadap British"],a:0,e:"Tujuan Jepun menyerang Pearl Harbour adalah untuk melumpuhkan armada laut Amerika Syarikat di Pasifik."},
+ {s:"Serangan Jepun di Tanah Melayu bermula pada:",o:["8 Disember 1941","16 Disember 1941","15 Februari 1942","12 September 1945"],a:0,e:"Serangan Jepun di Tanah Melayu bermula pada 8 Disember 1941, manakala Sarawak dan Sabah pada 16 Disember 1941."},
+ {s:"Propaganda yang digunakan Jepun untuk menanamkan semangat antipenjajah Barat ialah:",o:["\"Merdeka dengan Darah\"","\"Semangat Asia\" dan \"Asia untuk Orang Asia\"","\"Tanah Melayu untuk Malayan\"","\"Melayu Raya\""],a:1,e:"Jepun menggunakan propaganda \"Semangat Asia\" dan \"Asia untuk Orang Asia\"."},
+ {s:"Keseluruhan Tanah Melayu jatuh ke tangan Jepun apabila Singapura ditawan pada:",o:["8 Disember 1941","31 Disember 1941","15 Februari 1942","6 Ogos 1945"],a:2,e:"Keseluruhan Tanah Melayu jatuh apabila tentera Jepun berjaya menawan Singapura pada 15 Februari 1942."},
+ {s:"Dua kapal British yang ditenggelamkan tentera Jepun di perairan Kuantan ialah:",o:["Repulse dan Prince of Wales","Repulse dan Ark Royal","Prince of Wales dan Hood","Queen Mary dan Repulse"],a:0,e:"Kapal Repulse dan Prince of Wales digerakkan untuk menyekat kemaraan Jepun tetapi ditenggelamkan di perairan Kuantan."},
+ {s:"Pentadbiran Singapura yang diasingkan daripada Tanah Melayu dikenali sebagai:",o:["Kita Boruneo","Syonan-to","Kawasan Pertahanan Khas","Koa Kunrenjo"],a:1,e:"Pentadbiran Singapura diasingkan daripada Tanah Melayu dan dikenali sebagai Syonan-to."},
+ {s:"Mata wang Jepun yang menggantikan mata wang British dikenali sebagai:",o:["Wang pokok pisang","Wang kertas Syonan","Wang Koa","Wang Meiji"],a:0,e:"Jepun mencetak mata wang yang dikenali sebagai \"wang pokok pisang\" bagi menggantikan mata wang British."},
+ {s:"Bom atom \"Little Boy\" digugurkan ke atas bandar Hiroshima pada:",o:["6 Ogos 1945","8 Ogos 1945","9 Ogos 1945","15 Ogos 1945"],a:0,e:"6 Ogos 1945 — bom atom \"Little Boy\" digugurkan ke atas Hiroshima; 9 Ogos 1945 — \"Fat Man\" ke atas Nagasaki."}
+ ]
+},
+{
+ t:"Era Peralihan Kuasa British di Negara Kita",
+ q:[
+ {s:"British Military Administration (BMA) bermula pada:",o:["15 Februari 1942","15 Ogos 1945","12 September 1945","1 April 1946"],a:2,e:"BMA bermula pada 12 September 1945 setelah tentera Jepun menyerah kalah."},
+ {s:"BMA diletakkan di bawah arahan:",o:["Sir Harold MacMichael","Lord Mountbatten","Sir Edward Gent","Sir Henry Gurney"],a:1,e:"BMA diletakkan di bawah arahan Lord Mountbatten, Pemerintah Tertinggi Tentera Bersekutu di Asia Tenggara."},
+ {s:"MPAJA telah dibubarkan oleh BMA pada:",o:["1 Disember 1945","12 September 1945","1 April 1946","11 Mei 1946"],a:0,e:"BMA membubarkan pasukan MPAJA pada 1 Disember 1945 dan mengarahkan semua senjata dikembalikan."},
+ {s:"Unit Perancangan Tanah Melayu yang merancang gagasan Malayan Union dibentuk di London pada:",o:["Februari 1943","April 1945","Oktober 1945","April 1946"],a:0,e:"Februari 1943 — Unit Perancangan Tanah Melayu dibentuk di London."},
+ {s:"Malayan Union mula dilaksanakan di Tanah Melayu pada:",o:["1 April 1946","11 Mei 1946","1 Februari 1948","25 April 1945"],a:0,e:"1 April 1946 — pelaksanaan Malayan Union di Tanah Melayu."},
+ {s:"Kewarganegaraan Malayan Union berasaskan prinsip:",o:["Jus soli","Jus sanguinis","Naturalisasi","Pendaftaran"],a:0,e:"Kewarganegaraan melalui prinsip jus soli menjadi asas kewarganegaraan Malayan Union."},
+ {s:"Pegawai British yang ditugaskan mendapatkan tandatangan Raja-raja Melayu bagi Malayan Union ialah:",o:["H.C. Willan","Sir Harold MacMichael","Sir Edward Gent","Lord Mountbatten"],a:1,e:"Misi Sir Harold MacMichael adalah untuk mendapatkan tandatangan sultan."},
+ {s:"Sultan yang pertama ditemui oleh MacMichael pada 18 Oktober 1945 ialah:",o:["Sultan Selangor","Sultan Perak","Sultan Johor","Sultan Kedah"],a:2,e:"18 Oktober 1945 — MacMichael menghadap Sultan Johor, Sultan Ibrahim ibni Almarhum Sultan Abu Bakar."},
+ {s:"Kongres Melayu Pertama diadakan pada 1 – 4 Mac 1946 di:",o:["Istana Johor","Bangunan Kelab Sultan Sulaiman, Kampung Baru, Kuala Lumpur","Istana Iskandariah, Kuala Kangsar","Padang Bandar Diraja, Kuala Kangsar"],a:1,e:"Kongres Melayu berlangsung 1 – 4 Mac 1946 di Bangunan Kelab Sultan Sulaiman, Kampung Baru, Kuala Lumpur."},
+ {s:"United Malays National Organisation (UMNO) ditubuhkan pada:",o:["1 April 1946","11 Mei 1946","4 Mac 1946","10 Februari 1946"],a:1,e:"11 Mei 1946 — Kongres Melayu diadakan di Johor dan UMNO ditubuhkan di Istana Johor."},
+ {s:"Akhbar Melayu yang menyuarakan bantahan terhadap Malayan Union termasuklah:",o:["Utusan Melayu, Majlis dan Warta Negara","Lat Pau dan Modern Daily News","Tamil Nesan dan Tamil Murasu","The Malay Mail dan The Malaya Tribune"],a:0,e:"Akhbar Utusan Melayu, Majlis dan Warta Negara menyuarakan bantahan dengan keras terhadap Malayan Union."},
+ {s:"Perhimpunan pada 28 Mei 1946 di Padang Bandar Diraja Kuala Kangsar diketuai oleh:",o:["Tuanku Permaisuri Perak, Raja Perempuan Kelsom","Cikgu Zaharah Abdullah","Halimahton Abd Majid","Datin Puteh Mariah Ibrahim Rashid"],a:0,e:"Tuanku Permaisuri Perak, Raja Perempuan Kelsom mengetuai barisan hadapan perarakan bersama wanita negeri Perak."},
+ {s:"Bantahan di Batu Pahat pada 10 Februari 1946 dipimpin oleh Dato' Onn Jaafar dan dihadiri seramai:",o:["10 ribu orang","15 ribu orang","20 ribu orang","30 ribu orang"],a:2,e:"Seramai 20 ribu orang Melayu berhimpun di Batu Pahat pada 10 Februari 1946."},
+ {s:"Dua Ahli Parlimen British yang membuat tinjauan tentang penentangan orang Melayu ialah:",o:["Gammans dan Rees Williams","MacMichael dan Willan","Gent dan Gurney","Newboult dan Linehan"],a:0,e:"Gammans dan Rees Williams membuat laporan kepada Pejabat Tanah Jajahan tentang bantahan sultan."},
+ {s:"Sarawak diserahkan kepada kerajaan British pada:",o:["11 September 1945","24 Oktober 1945","1 Julai 1946","2 Mei 1946"],a:2,e:"1 Julai 1946 — Vyner Brooke menyerahkan Sarawak kepada kerajaan British; Hari Penyerahan Sarawak diisytiharkan di Kuching."},
+ {s:"Setiausaha peribadi Vyner Brooke yang menggunakan tekanan dan sogokan untuk mendapatkan persetujuan ketua tempatan ialah:",o:["Anthony Brooke","Charles Brooke","Gerard T. MacBryan","Duncan Stewart"],a:2,e:"Gerard T. MacBryan menggunakan muslihat — tekanan, desakan, pujukan dan sogokan untuk mendapatkan persetujuan ketua tempatan."},
+ {s:"Rang Undang-Undang Penyerahan (Cession Bill) diluluskan Majlis Negeri Sarawak dengan undian:",o:["19 menyokong, 16 menentang","16 menyokong, 19 menentang","20 menyokong, 15 menentang","25 menyokong, 10 menentang"],a:0,e:"Golongan propenyerahan menang dengan 19 undi, manakala 16 menentang."},
+ {s:"Peristiwa \"Sungkit Berdarah\" merujuk kepada tindakan Rosli Dhoby menikam:",o:["Vyner Brooke","Anthony Brooke","Duncan Stewart","Gerard T. MacBryan"],a:2,e:"Rosli Dhoby menikam Duncan Stewart yang meninggal seminggu kemudian di Hospital Singapura."},
+ {s:"Seramai berapa orang kakitangan kerajaan Sarawak meletak jawatan pada 2 April 1947 sebagai bantahan terhadap Pekeliling No. 9?",o:["56 orang","202 orang","409 orang","435 orang"],a:2,e:"Seramai 409 orang kakitangan kerajaan meletak jawatan pada 2 April 1947 dan 56 orang pelajar Maktab Perguruan Melayu Sarawak menamatkan pengajian."},
+ {s:"Antara faktor penyerahan Sabah kepada kerajaan British ialah:",o:["Masalah kewangan SBUB","Masalah pewarisan takhta","Bantahan golongan wanita","Desakan Anthony Brooke"],a:0,e:"Kerosakan akibat perang menyebabkan SBUB tidak mampu membangunkan Sabah kerana kekurangan dana."}
+ ]
+},
+{
+ t:"Persekutuan Tanah Melayu 1948",
+ q:[
+ {s:"Jawatankuasa Kerja ditubuhkan untuk:",o:["Membincangkan asas Perjanjian Persekutuan Tanah Melayu 1948","Merangka Perlembagaan Rakyat","Mengkaji sistem pendidikan","Menguruskan pilihan raya"],a:0,e:"Jawatankuasa Kerja ditubuhkan untuk membincangkan asas Perjanjian Persekutuan Tanah Melayu 1948."},
+ {s:"Antara wakil UMNO dalam Jawatankuasa Kerja ialah:",o:["Dato' Onn Jaafar","Tan Cheng Lock","Raja Kamaralzaman Raja Ngah Mansur","A.T. Newboult"],a:0,e:"Wakil UMNO ialah Dato' Onn Jaafar, Dato' Abdul Rahman Mohd Yassin dan Haji Megat Yunus."},
+ {s:"Pusat Tenaga Rakyat (PUTERA) terdiri daripada beberapa pertubuhan, antaranya PKMM yang diterajui oleh:",o:["Ahmad Boestamam","Dr. Burhanuddin al-Helmi","Abu Bakar al-Baqir","Musa Ahmad"],a:1,e:"Parti Kebangsaan Melayu Malaya (PKMM) diterajui oleh Dr. Burhanuddin al-Helmi."},
+ {s:"Angkatan Pemuda Insaf (API) diterajui oleh:",o:["Ahmad Boestamam","Aziz Ishak","Shamsiah Fakeh","Musa Ahmad"],a:0,e:"Angkatan Pemuda Insaf (API) diterajui oleh Ahmad Boestamam."},
+ {s:"Angkatan Wanita Sedar (AWAS) diketuai oleh:",o:["Shamsiah Fakeh","Halimahton Abd Majid","Zaharah Abdullah","Ibu Zain"],a:0,e:"Angkatan Wanita Sedar (AWAS) diketuai oleh Shamsiah Fakeh."},
+ {s:"All Malaya Council of Joint Action (AMCJA) dipengerusikan oleh:",o:["John Eber","John Thivy","Tan Cheng Lock","Chan Loo"],a:2,e:"Golongan bukan Melayu menubuhkan AMCJA yang dipengerusikan oleh Tan Cheng Lock."},
+ {s:"Malayan Democratic Union (MDU) dalam AMCJA dipengerusikan oleh:",o:["John Eber","John Thivy","Chan Loo","Tan Cheng Lock"],a:0,e:"Malayan Democratic Union (MDU) dipengerusikan oleh John Eber."},
+ {s:"PUTERA-AMCJA mencadangkan alternatif kepada Perjanjian Persekutuan 1948, iaitu:",o:["Perlembagaan Rakyat","Kertas Putih 6724","Testamen Amanah Politik","Manifesto Perikatan"],a:0,e:"PUTERA-AMCJA mencadangkan Perlembagaan Rakyat sebagai alternatif kepada Perjanjian Persekutuan 1948."},
+ {s:"Menurut Perlembagaan Rakyat, kewarganegaraan Malaya haruslah dinamakan:",o:["Malayan","Melayu","Persekutuan","Bumiputera"],a:1,e:"Perkara 9 Perlembagaan Rakyat: Kewarganegaraan Malaya haruslah dinamakan Melayu."},
+ {s:"Warna yang dicadangkan Perlembagaan Rakyat sebagai latar belakang bendera kebangsaan ialah:",o:["Merah dan putih","Biru dan kuning","Hijau dan putih","Merah dan kuning"],a:0,e:"Perkara 10: Warna merah dan putih haruslah dimasukkan sebagai latar belakang bendera kebangsaan Tanah Melayu."},
+ {s:"Hartal yang dianjurkan PUTERA-AMCJA diadakan pada:",o:["20 September 1947","20 Oktober 1947","1 Februari 1948","27 Mei 1946"],a:1,e:"20 Oktober 1947 merupakan tarikh yang dipilih untuk Hari Hartal Se-Malaya."},
+ {s:"Akhbar yang diterbitkan oleh Ahmad Boestamam untuk membuka minda rakyat ke arah kemerdekaan ialah:",o:["Suara Rakyat","Utusan Melayu","Warta Negara","Majlis"],a:0,e:"Ahmad Boestamam menerbitkan akhbar Suara Rakyat untuk membuka minda rakyat ke arah idea ingin bebas dan merdeka."},
+ {s:"Persekutuan Tanah Melayu ditubuhkan secara rasmi pada:",o:["1 April 1946","1 Februari 1948","18 Jun 1948","31 Ogos 1957"],a:1,e:"Persekutuan Tanah Melayu ditubuhkan secara rasmi pada 1 Februari 1948."},
+ {s:"Pertemuan antara Malcolm MacDonald dan Sir Edward Gent dengan Raja-raja Melayu pada 27 Mei 1946 diadakan di:",o:["Kuala Kangsar","Kuala Lumpur","Pulau Pinang","Johor Bahru"],a:0,e:"Pertemuan dan perundingan dengan Raja-raja Melayu diadakan di Kuala Kangsar pada 27 Mei 1946."},
+ {s:"Raja-raja Melayu mencadangkan jawatan berikut menggantikan Gabenor:",o:["Pesuruhjaya Tinggi","Residen","Ketua Menteri","Yang di-Pertuan Agong"],a:0,e:"Raja-raja Melayu mencadangkan jawatan Pesuruhjaya Tinggi menggantikan Gabenor."},
+ {s:"Persekutuan Tanah Melayu 1948 dibentuk menerusi gabungan:",o:["Sembilan buah negeri Melayu dan dua buah Negeri-negeri Selat","Sembilan buah negeri Melayu dan tiga buah Negeri-negeri Selat","Sebelas buah negeri Melayu","Sembilan negeri Melayu dan Singapura"],a:0,e:"Persekutuan dibentuk menerusi gabungan sembilan buah negeri Melayu dan dua buah Negeri-negeri Selat; Singapura kekal sebagai tanah jajahan British yang berasingan."},
+ {s:"Kerajaan Persekutuan 1948 diketuai oleh:",o:["Gabenor British","Pesuruhjaya Tinggi British","Ketua Menteri","Yang di-Pertuan Besar"],a:1,e:"Kerajaan Persekutuan diketuai oleh seorang Pesuruhjaya Tinggi British yang mempunyai kuasa eksekutif."},
+ {s:"Syarat kewarganegaraan secara pendaftaran dalam Persekutuan Tanah Melayu ialah bermastautin selama:",o:["10 tahun daripada tempoh 15 tahun","15 tahun daripada tempoh 20 tahun","10 tahun daripada tempoh 20 tahun","5 tahun daripada tempoh 10 tahun"],a:1,e:"Mereka yang lahir dalam Persekutuan dan bermastautin selama 15 tahun daripada tempoh 20 tahun dari hari permohonannya."},
+ {s:"Majlis yang diwujudkan melalui peruntukan Perjanjian Persekutuan Tanah Melayu 1948 bagi mengembalikan kedudukan Raja-raja Melayu ialah:",o:["Majlis Raja-Raja","Majlis Mesyuarat Negeri","Majlis Perundangan Persekutuan","Majlis Khas"],a:0,e:"Majlis Raja-Raja diwujudkan melalui peruntukan Perjanjian Persekutuan Tanah Melayu 1948."},
+ {s:"Jawatankuasa Hubungan Antara Kaum yang ditubuhkan kesan Persekutuan 1948 dikenali juga sebagai:",o:["Communities Liaison Committee (CLC)","Malayan Union Council","National Fronts","Suruhanjaya Reid"],a:0,e:"Jawatankuasa Hubungan Antara Kaum atau Communities Liaison Committee (CLC) dibentuk untuk memupuk kerjasama antara kaum."}
+ ]
+},
+{
+ t:"Ancaman Komunis dan Perisytiharan Darurat",
+ q:[
+ {s:"Ideologi komunisme diasaskan oleh:",o:["Karl Marx dan Friedrich Engels","Vladimir Lenin dan Joseph Stalin","Mao Zedong dan Chin Peng","Sun Yat Sen dan Chiang Kai Shek"],a:0,e:"Komunisme ialah ideologi yang diasaskan oleh Karl Marx dan Friedrich Engels."},
+ {s:"Ideologi komunis dibawa masuk ke negara kita sejak awal 1920-an melalui:",o:["Cawangan Parti Kuomintang (KMT)","Parti Komunis Indonesia (PKI)","Parti Komunis Malaya (PKM)","Comintern"],a:0,e:"Ideologi komunis dibawa masuk sejak awal 1920-an melalui cawangan Parti Kuomintang (KMT)."},
+ {s:"The Communist International (Comintern) yang mengarahkan penubuhan Parti Komunis Nanyang pada 1928 berpusat di:",o:["Beijing","Moscow","Calcutta","Jakarta"],a:1,e:"Comintern yang berpusat di Moscow mengarahkan penubuhan Parti Komunis Nanyang (PKN) pada tahun 1928."},
+ {s:"Parti Komunis Malaya (PKM) ditubuhkan pada 30 April 1930 di:",o:["Kuala Lumpur","Kuala Pilah","Singapura","Ipoh"],a:1,e:"PKM ditubuhkan pada 30 April 1930 di Kuala Pilah."},
+ {s:"Pada tahun 1942, PKM bekerjasama dengan British dan membentuk:",o:["MPAJA (Bintang Tiga)","Force 136","PMFTU","Min Yuen"],a:0,e:"PKM membentuk Malayan People's Anti-Japanese Army (MPAJA) atau Bintang Tiga pada tahun 1942."},
+ {s:"Undang-undang yang diluluskan British bagi menyekat pengaruh komunis dan akhirnya mengharamkan PKM ialah:",o:["Trade Union Ordinance No. 9 of 1948","Ordinan Pelajaran 1952","Enakmen Undang-Undang Islam 1904","Local Government Elections Ordinance"],a:0,e:"British meluluskan Trade Union Ordinance No. 9 of 1948 bagi menyekat pengaruh komunis dan akhirnya mengharamkan PKM."},
+ {s:"Darurat diisytiharkan berikutan peristiwa komunis membunuh tiga orang pengurus ladang Eropah di:",o:["Sungai Siput, Perak","Batu Pahat, Johor","Kajang, Selangor","Gua Musang, Kelantan"],a:0,e:"Komunis membunuh tiga orang pengurus ladang Eropah di Sungai Siput, Perak."},
+ {s:"Pesuruhjaya Tinggi British yang mengisytiharkan darurat ialah:",o:["Sir Henry Gurney","Sir Edward Gent","Sir Gerald Templer","Sir Donald MacGillivray"],a:1,e:"Sir Edward Gent, iaitu Pesuruhjaya Tinggi British di Tanah Melayu mengisytiharkan darurat."},
+ {s:"Undang-Undang Darurat berkuat kuasa di seluruh Tanah Melayu mulai:",o:["17 Jun 1948","18 Jun 1948","30 April 1948","1 Disember 1948"],a:1,e:"Pada 17 Jun 1948 undang-undang diperluas ke seluruh negeri Perak dan Johor, dan berkuat kuasa di seluruh Tanah Melayu mulai 18 Jun 1948."},
+ {s:"Pasukan Police Field Force (PFF) dikenali sebagai Pasukan Polis Hutan mulai:",o:["18 Oktober 1958","Julai 1951","Ogos 1955","1956"],a:0,e:"Pada 18 Oktober 1958, PFF dikenali sebagai Pasukan Polis Hutan."},
+ {s:"Pegawai polis wanita pertama yang ditugaskan melatih anggota baharu ialah:",o:["Barbara D.R. Wentworth","Sybil Kathigasu","Shamsiah Fakeh","Halimahton Abd Majid"],a:0,e:"Polis Wanita ditubuhkan pada Ogos 1955. Barbara D.R. Wentworth ialah pegawai polis wanita pertama."},
+ {s:"Pasukan Senoi Praaq yang terdiri daripada Orang Asli suku Senoi, Semai dan Temuan dikenali sebagai:",o:["\"The Silent Killers\"","\"Lion of Malaya\"","\"Jungle Squad\"","\"Flying Squad\""],a:0,e:"Senoi Praaq (Urang Perang) ditubuhkan pada 1956 dan dikenali sebagai \"The Silent Killers\"."},
+ {s:"Pasukan Askar Melayu ditubuhkan pada tahun:",o:["1930","1933","1948","1951"],a:1,e:"Pasukan Askar Melayu ditubuhkan pada tahun 1933 untuk membanteras gerila komunis di dalam hutan."},
+ {s:"Sarawak Rangers yang mahir selok-belok hutan terdiri daripada orang:",o:["Iban","Bidayuh","Kadazan","Melanau"],a:0,e:"Sarawak Rangers terdiri daripada orang Iban yang mahir dalam selok-belok hutan."},
+ {s:"Sistem pendaftaran kebangsaan dan penggunaan kad pengenalan diperkenalkan pada:",o:["23 Julai 1948","18 Jun 1948","6 September 1949","22 Disember 1949"],a:0,e:"Kerajaan memperkenalkan kad pengenalan pada 23 Julai 1948 bagi mengawal pergerakan penduduk."},
+ {s:"Rancangan Briggs bertujuan memutuskan hubungan PKM dengan:",o:["Min Yuen","Bintang Tiga","Force 136","PMFTU"],a:0,e:"Rancangan Briggs memutuskan hubungan PKM dengan Min Yuen yang membekalkan makanan, senjata, maklumat dan ubat-ubatan."},
+ {s:"Penduduk setinggan di pinggir hutan dipaksa berpindah ke petempatan baharu yang digelar:",o:["Kampung Baru","Kampung Tersusun","Kawasan Putih","Kubu Selamat"],a:0,e:"Penduduk setinggan dipaksa berpindah ke petempatan baharu yang digelar \"Kampung Baru\"."},
+ {s:"Tawaran pengampunan kepada komunis diisytiharkan oleh Sir Henry Gurney pada:",o:["6 September 1949","22 Disember 1949","23 Julai 1948","31 Julai 1960"],a:0,e:"Pada 6 September 1949, Sir Henry Gurney mengisytiharkan pengampunan kepada komunis supaya menyerah diri."},
+ {s:"Rundingan Baling gagal kerana Tunku Abdul Rahman enggan menerima syarat Chin Peng, iaitu:",o:["Mengakui PKM sebagai parti politik yang sah","Membubarkan Parti Perikatan","Memberi kemerdekaan segera","Membebaskan semua tahanan"],a:0,e:"Chin Peng meletak syarat iaitu mengakui PKM sebagai parti politik yang sah; Tunku enggan menerima syarat tersebut."},
+ {s:"Zaman darurat yang berlangsung selama 12 tahun akhirnya ditamatkan pada:",o:["31 Julai 1960","31 Ogos 1957","18 Jun 1958","1 Februari 1948"],a:0,e:"Keadaan huru-hara akhirnya berjaya ditamatkan pada 31 Julai 1960 selepas tempoh darurat selama 12 tahun."}
+ ]
+},
+{
+ t:"Usaha ke Arah Kemerdekaan",
+ q:[
+ {s:"Pada tahun 1938, Ibrahim Haji Yaakob memimpin Kesatuan Melayu Muda (KMM) untuk memperjuangkan kemerdekaan melalui konsep:",o:["Melayu Raya","Tanah Melayu untuk Malayan","Merdeka dengan Darah","Kesamaan dan Keadilan"],a:0,e:"Ibrahim Haji Yaakob memimpin KMM untuk memperjuangkan kemerdekaan tanah air melalui konsep Melayu Raya."},
+ {s:"Angkatan Pemuda Insaf (API) pimpinan Ahmad Boestamam ditubuhkan pada Februari 1946 dengan slogan:",o:["\"Merdeka dengan Darah\"","\"Hidup Melayu\"","\"Kesamaan dan Keadilan\"","\"Asia untuk Orang Asia\""],a:0,e:"API menggunakan slogan \"Merdeka dengan Darah\" untuk memperjuangkan kemerdekaan."},
+ {s:"Perhimpunan Majlis Agama Islam Tertinggi (MATA) pada 1947 melahirkan:",o:["Hizbul Muslimin","Parti Islam Se-Tanah Melayu","Parti Negara","PKMM"],a:0,e:"1947 — MATA melahirkan Hizbul Muslimin dengan matlamat mencapai kemerdekaan Tanah Melayu sebagai negara Islam."},
+ {s:"Independence of Malayan Party (IMP) yang diasaskan oleh Dato' Onn Jaafar melaksanakan idea:",o:["\"Tanah Melayu untuk Malayan\"","\"Melayu Raya\"","\"Merdeka dengan Darah\"","\"Hidup Melayu\""],a:0,e:"IMP diasaskan oleh Dato' Onn Jaafar untuk melaksanakan idea \"Tanah Melayu untuk Malayan\"."},
+ {s:"Moto Jawatankuasa Hubungan Antara Kaum (CLC) ialah:",o:["\"Kesamaan dan Keadilan untuk Penduduk Tanah Melayu\"","\"Bersatu Kita Teguh\"","\"Tanah Melayu untuk Malayan\"","\"Merdeka dengan Darah\""],a:0,e:"CLC dikenali dengan moto \"Kesamaan dan Keadilan untuk Penduduk Tanah Melayu\"."},
+ {s:"Jawatankuasa Hubungan Antara Kaum (CLC) ditubuhkan pada:",o:["Januari 1949","Februari 1949","September 1951","April 1951"],a:0,e:"CLC ditubuhkan pada Januari 1949 yang menghimpunkan pemimpin utama masyarakat pelbagai kaum."},
+ {s:"Penasihat Jawatankuasa Hubungan Antara Kaum ialah:",o:["E.E.C. Thuraisingham","Malcolm MacDonald","Sir Henry Gurney","Tan Cheng Lock"],a:1,e:"Penasihat CLC ialah Malcolm MacDonald (Gabenor Jeneral British), manakala pengerusinya E.E.C. Thuraisingham."},
+ {s:"Senarai anggota Sistem Ahli diumumkan pada tahun 1951 oleh:",o:["Sir Henry Gurney","Sir Edward Gent","Sir Gerald Templer","Sir Donald MacGillivray"],a:0,e:"1951 — Pesuruhjaya Tinggi British, Sir Henry Gurney mengumumkan senarai anggota Sistem Ahli."},
+ {s:"Sistem Ahli dilaksanakan bermula:",o:["April 1951 hingga Jun 1955","Januari 1949 hingga Julai 1955","Februari 1948 hingga April 1951","Mac 1954 hingga Ogos 1955"],a:0,e:"Sistem Ahli dilaksanakan bermula April 1951 hingga Jun 1955, iaitu sebelum pilihan raya MPP pada Julai 1955."},
+ {s:"Ahli Sistem Ahli dilantik oleh Pesuruhjaya Tinggi British dengan persetujuan:",o:["Majlis Raja-Raja","Parlimen British","Parti Perikatan","Majlis Perundangan Persekutuan"],a:0,e:"Ahli dilantik oleh Pesuruhjaya Tinggi British dengan persetujuan Majlis Raja-Raja."},
+ {s:"Laporan Barnes 1951 mencadangkan sekolah rendah menggunakan bahasa pengantar:",o:["Bahasa Melayu atau bahasa Inggeris","Bahasa Cina atau bahasa Tamil","Bahasa Inggeris sahaja","Bahasa Melayu sahaja"],a:0,e:"Laporan Barnes 1951: sekolah rendah menggunakan bahasa Melayu atau bahasa Inggeris sebagai bahasa pengantar."},
+ {s:"Laporan Fenn-Wu 1951 diterbitkan berikutan bantahan daripada:",o:["Masyarakat Cina terhadap Laporan Barnes","Masyarakat India terhadap Laporan Barnes","Raja-raja Melayu terhadap Ordinan Pelajaran","UMNO terhadap Penyata Razak"],a:0,e:"Laporan Fenn-Wu 1951 diterbitkan berikutan bantahan daripada masyarakat Cina terhadap Laporan Barnes."},
+ {s:"Ordinan Pelajaran 1952 diluluskan selepas Jawatankuasa Penasihat Pusat Pelajaran meneliti:",o:["Laporan Barnes dan Laporan Fenn-Wu","Laporan Woodhead dan Penyata Razak","Penyata Rahman Talib","Laporan Reid"],a:0,e:"Ordinan Pelajaran 1952 diluluskan selepas Jawatankuasa Penasihat Pusat Pelajaran meneliti Laporan Barnes dan Laporan Fenn-Wu."},
+ {s:"Penyata Jawatankuasa Pelajaran 1956 dipengerusikan oleh:",o:["Dato' Abdul Razak Hussein","Tunku Abdul Rahman","E.W. Woodhead","Dato' Onn Jaafar"],a:0,e:"Jawatankuasa Pelajaran 1956 dipengerusikan oleh Dato' Abdul Razak Hussein."},
+ {s:"Parti Kebangsaan Melayu Malaya (PKMM) ditubuhkan pada:",o:["Oktober 1945","Februari 1946","Mei 1946","Ogos 1946"],a:0,e:"PKMM ditubuhkan pada Oktober 1945 dipimpin Dr. Burhanuddin al-Helmi, Ishak Haji Muhammad dan Ahmad Boestamam."},
+ {s:"Malayan Chinese Association (MCA) ditubuhkan pada Februari 1949 dan dipimpin oleh:",o:["Tan Cheng Lock","John Thivy","Yong Shook Lin","Lee Tiang Keng"],a:0,e:"MCA ditubuhkan Februari 1949 dipimpin Tan Cheng Lock, Yong Shook Lin dan H.S. Lee."},
+ {s:"Parti Islam Se-Tanah Melayu (PAS) ditubuhkan pada:",o:["September 1951","November 1951","Januari 1953","Februari 1954"],a:1,e:"PAS ditubuhkan pada November 1951 dipimpin Haji Ahmad Fuad Hassan dan Dr. Burhanuddin al-Helmi."},
+ {s:"Persidangan Kebangsaan pada Februari 1954 diketuai oleh:",o:["Tunku Abdul Rahman","Dato' Panglima Bukit Gantang","Tan Cheng Lock","Dato' Onn Jaafar"],a:1,e:"Persidangan Kebangsaan berlangsung Februari 1954 dan diketuai Dato' Panglima Bukit Gantang, Menteri Besar Perak."},
+ {s:"Konvensyen Kebangsaan pada Ogos 1954 dianjurkan oleh:",o:["UMNO dan MCA","UMNO dan MIC","PAS dan Parti Negara","IMP dan MIC"],a:0,e:"Konvensyen Kebangsaan dianjurkan oleh UMNO pimpinan Tunku Abdul Rahman dan MCA pimpinan Tan Cheng Lock pada Ogos 1954."},
+ {s:"Parti Perikatan terbentuk pada Oktober 1954 apabila MIC menyertai UMNO dan MCA, menggunakan logo:",o:["Kapal layar","Bulan bintang","Dacing","Keris"],a:0,e:"Parti Perikatan menggunakan logo kapal layar yang melambangkan kesediaan menempuh cabaran dan rintangan."}
+ ]
+},
+{
+ t:"Pilihan Raya",
+ q:[
+ {s:"Pilihan Raya Perbandaran George Town, Pulau Pinang diadakan pada tahun 1951 bagi memilih:",o:["Sembilan orang ahli Pesuruhjaya Perbandaran George Town","Dua belas orang ahli","Lima puluh dua orang ahli","Empat puluh enam orang ahli"],a:0,e:"Pilihan Raya Perbandaran George Town pada tahun 1951 bagi memilih sembilan orang ahli Pesuruhjaya Perbandaran George Town."},
+ {s:"Pilihan Raya Majlis Perbandaran Kuala Lumpur pada Februari 1952 bertujuan merebut:",o:["9 kerusi","12 kerusi","52 kerusi","226 kerusi"],a:1,e:"Pilihan Raya Majlis Perbandaran Kuala Lumpur pada Februari 1952 untuk merebut 12 kerusi."},
+ {s:"Ordinan Pilihan Raya Pihak Berkuasa Tempatan diwujudkan pada tahun:",o:["1948","1950","1952","1954"],a:1,e:"Ordinan Pilihan Raya Pihak Berkuasa Tempatan diwujudkan pada tahun 1950 untuk memberikan kuasa kepada majlis tempatan."},
+ {s:"Dalam pilihan raya peringkat negeri pada 1954, Perikatan UMNO-MCA memenangi:",o:["226 kerusi daripada 268 kerusi","52 kerusi daripada 100 kerusi","12 kerusi daripada 20 kerusi","137 kerusi daripada 202 kerusi"],a:0,e:"Perikatan UMNO-MCA menang dengan 226 kerusi daripada 268 kerusi pada pilihan raya peringkat negeri 1954."},
+ {s:"Jawatankuasa Pilihan Raya dibentuk pada 1 Februari 1954 dengan bilangan ahli seramai:",o:["46 orang","52 orang","77 orang","100 orang"],a:0,e:"Pada 1 Februari 1954, Jawatankuasa Pilihan Raya dibentuk dengan 46 orang ahli."},
+ {s:"Pada 21 April 1954, Tunku Abdul Rahman berangkat ke London bersama Tan Cheng Lock, T.H. Tan dan Dato' Abdul Razak Hussein untuk menuntut:",o:["Tiga perlima bilangan anggota MPP dipilih melalui pilihan raya","Kemerdekaan pada 31 Ogos 1957","Penubuhan Suruhanjaya Reid","Pembubaran Sistem Ahli"],a:0,e:"Mereka berangkat ke London bagi menyatakan hasrat menentukan tiga perlima bilangan anggota MPP."},
+ {s:"Rundingan Tunku Abdul Rahman pada 14 Mei 1954 diadakan dengan:",o:["Oliver Lyttelton","Sir Donald MacGillivray","Lord Reid","Malcolm MacDonald"],a:0,e:"14 Mei 1954 — Tunku Abdul Rahman berjaya mengadakan rundingan dengan Oliver Lyttelton, Setiausaha Tanah Jajahan British di London."},
+ {s:"Suruhanjaya Penentuan Sempadan Kawasan ditubuhkan pada 26 April 1954 dan berjaya membentuk:",o:["52 kawasan pilihan raya","46 kawasan pilihan raya","100 kawasan pilihan raya","137 kawasan pilihan raya"],a:0,e:"26 April 1954 — penubuhan Suruhanjaya Penentuan Sempadan Kawasan berjaya membentuk 52 kawasan pilihan raya."},
+ {s:"Pendaftaran pengundi di seluruh Tanah Melayu bermula pada 18 Oktober 1954 kecuali di negeri:",o:["Kelantan","Terengganu","Perlis","Johor"],a:1,e:"Pendaftaran pengundi bermula 18 Oktober 1954 di seluruh Tanah Melayu kecuali di Terengganu yang bermula 29 Oktober 1954."},
+ {s:"Penamaan calon bagi Pilihan Raya Majlis Perundangan Persekutuan 1955 diadakan pada:",o:["15 Jun 1955","27 Julai 1955","4 Ogos 1955","1 Februari 1954"],a:0,e:"15 Jun 1955 — penamaan calon; kempen pilihan raya selama 45 hari; 27 Julai 1955 — mengundi."},
+ {s:"Tempoh kempen pilihan raya sebelum hari mengundi pada tahun 1955 ialah:",o:["30 hari","45 hari","60 hari","90 hari"],a:1,e:"Kempen pilihan raya berlangsung selama 45 hari."},
+ {s:"Hari mengundi bagi Pilihan Raya Majlis Perundangan Persekutuan yang pertama ialah:",o:["15 Jun 1955","27 Julai 1955","4 Ogos 1955","31 Ogos 1957"],a:1,e:"27 Julai 1955 — hari mengundi bagi pilihan raya umum pertama."},
+ {s:"Syarat umur untuk menjadi pengundi ialah:",o:["18 tahun ke atas","21 tahun ke atas","25 tahun ke atas","30 tahun ke atas"],a:1,e:"Syarat untuk menjadi pengundi: warganegara Persekutuan Tanah Melayu dan berumur 21 tahun ke atas."},
+ {s:"Antara syarat untuk menjadi calon ialah tinggal di Persekutuan Tanah Melayu dalam tempoh:",o:["6 bulan sebelum hari penamaan calon","12 bulan sebelum hari penamaan calon","24 bulan sebelum hari penamaan calon","36 bulan sebelum hari penamaan calon"],a:1,e:"Calon perlu tinggal di Persekutuan Tanah Melayu dalam tempoh 12 bulan sebelum hari penamaan calon."},
+ {s:"Pengerusi pertama Kuching Municipal Council (KMC) yang dipilih pada tahun 1956 ialah:",o:["William Tan","Ong Kee Hui","Ting Chew Huat","John Loo Ling Chong"],a:0,e:"William Tan dipilih sebagai Pengerusi pertama KMC dan Ong Kee Hui sebagai timbalannya."},
+ {s:"Pilihan raya tempatan pertama di Sabah diadakan pada:",o:["16 Disember 1962","27 Julai 1955","1956","1957"],a:0,e:"16 Disember 1962 — pilihan raya tempatan pertama di Sabah di bawah Local Government Elections Ordinance."},
+ {s:"Selepas kemenangan Parti Perikatan dalam pilihan raya 1955, Tunku Abdul Rahman dilantik sebagai:",o:["Perdana Menteri","Ketua Menteri","Pesuruhjaya Tinggi","Yang di-Pertuan Agong"],a:1,e:"Tunku Abdul Rahman dilantik sebagai Ketua Menteri Persekutuan Tanah Melayu yang pertama."},
+ {s:"Bilangan keanggotaan Majlis Perundangan Persekutuan berubah daripada 77 ahli kepada:",o:["100 ahli","52 ahli","137 ahli","46 ahli"],a:0,e:"MPP mengalami perubahan dari segi bilangan keanggotaannya, iaitu 77 ahli kepada 100 ahli."},
+ {s:"Kabinet pertama pada tahun 1955 dibarisi oleh 10 orang Menteri dan dianggotai oleh:",o:["Tiga orang pegawai British","Lima orang pegawai British","Dua orang pegawai British","Tiada pegawai British"],a:0,e:"Kabinet dibarisi oleh 10 orang Menteri dan dianggotai tiga orang pegawai British yang memegang portfolio Setiausaha Kewangan, Setiausaha Hal Ehwal Ekonomi dan Setiausaha Pertahanan."},
+ {s:"Kesemua Jemaah Menteri diumumkan secara rasmi pada 4 Ogos 1955 oleh:",o:["Sir Donald MacGillivray","Sir Gerald Templer","Tunku Abdul Rahman","Oliver Lyttelton"],a:0,e:"4 Ogos 1955 — kesemua Jemaah Menteri diumumkan secara rasmi oleh Sir Donald MacGillivray di King's House."}
+ ]
+},
+{
+ t:"Perlembagaan Persekutuan Tanah Melayu 1957",
+ q:[
+ {s:"Rombongan rundingan kemerdekaan menaiki kapal laut M.V. Asia pada 1 Januari 1956 dari:",o:["Pelabuhan Klang","Pelabuhan Tanjung Pagar, Singapura","Pelabuhan Pulau Pinang","Pelabuhan Kuantan"],a:1,e:"Pada 1 Januari 1956, rombongan kemerdekaan menaiki kapal laut M.V. Asia berlepas dari Pelabuhan Tanjung Pagar, Singapura."},
+ {s:"Rombongan rundingan kemerdekaan tiba di London pada:",o:["1 Januari 1956","14 Januari 1956","18 Januari 1956","6 Februari 1956"],a:1,e:"Rombongan ini tiba di London pada 14 Januari 1956."},
+ {s:"Rundingan kemerdekaan berlangsung dari 18 Januari 1956 hingga 6 Februari 1956 di:",o:["Lancaster House, London","King's House, Kuala Lumpur","Istana Iskandariah","Buckingham Palace"],a:0,e:"Rundingan kemerdekaan berlangsung dari 18 Januari 1956 hingga 6 Februari 1956 di Lancaster House, London."},
+ {s:"Antara wakil Parti Perikatan dalam rombongan rundingan kemerdekaan ialah:",o:["Tunku Abdul Rahman, Dato' Abdul Razak Hussein, H.S. Lee dan Dr. Ismail Abdul Rahman","Dato' Onn Jaafar dan Tan Cheng Lock","Dato' Haji Wahab Abd Aziz dan Dato' Nik Ahmad Kamil","Lord Reid dan Sir William Ivor Jennings"],a:0,e:"Wakil Parti Perikatan: Tunku Abdul Rahman, Dato' Abdul Razak Hussein, H.S. Lee dan Dr. Ismail Abdul Rahman."},
+ {s:"Perwakilan Tanah Melayu menuntut tarikh kemerdekaan tidak lewat daripada:",o:["31 Ogos 1957","5 Ogos 1957","27 Ogos 1957","17 September 1957"],a:0,e:"Perwakilan Tanah Melayu menuntut tarikh kemerdekaan tidak lewat dari 31 Ogos 1957."},
+ {s:"Suruhanjaya Perlembagaan Persekutuan Tanah Melayu dikenali juga sebagai:",o:["Suruhanjaya Reid","Suruhanjaya Cobbold","Suruhanjaya Barnes","Suruhanjaya Woodhead"],a:0,e:"British mengumumkan pembentukan Suruhanjaya Perlembagaan Persekutuan Tanah Melayu atau Suruhanjaya Reid."},
+ {s:"Pembentukan Suruhanjaya Reid diumumkan pada:",o:["8 Mac 1956","6 Februari 1956","5 Ogos 1957","27 Ogos 1957"],a:0,e:"Pada 8 Mac 1956, setelah persetujuan di London dan mendapat perkenan Raja-raja Melayu, British mengumumkan pembentukan Suruhanjaya Reid."},
+ {s:"Antara anggota Suruhanjaya Perlembagaan Persekutuan Tanah Melayu ialah:",o:["Lord Reid, Sir William Ivor Jennings, Sir William Mckell, Hakim B. Malik dan Hakim Abdul Hamid","Lord Mountbatten dan Sir Harold MacMichael","Gammans dan Rees Williams","Oliver Lyttelton dan Malcolm MacDonald"],a:0,e:"Anggota Suruhanjaya: Lord Reid, Sir William Ivor Jennings, Sir William Mckell, Hakim B. Malik dan Hakim Abdul Hamid."},
+ {s:"Suruhanjaya Reid mula menjalankan tugas pada:",o:["Akhir Jun 1956","Awal Januari 1956","8 Mac 1956","10 Julai 1957"],a:0,e:"Suruhanjaya ini memulakan tugas pada akhir Jun 1956."},
+ {s:"Bilangan memorandum bertulis yang diterima dalam proses penggubalan perlembagaan ialah:",o:["101 memorandum","131 memorandum","151 memorandum","201 memorandum"],a:1,e:"Sebanyak 131 memorandum bertulis diterima daripada Raja-raja Melayu, parti politik, badan awam dan orang perseorangan."},
+ {s:"Menurut memorandum Raja-raja Melayu, Yang di-Pertuan Agong dipilih oleh Raja-raja Melayu dengan tempoh jawatan selama:",o:["Tiga tahun","Lima tahun","Tujuh tahun","Seumur hidup"],a:1,e:"Yang di-Pertuan Agong harus dipilih oleh Raja-raja Melayu berdasarkan kekananan dengan tempoh jawatan selama lima tahun."},
+ {s:"Memorandum Parti Perikatan berkaitan soal kewarganegaraan dinamakan:",o:["Testamen Amanah Politik Perikatan","Perlembagaan Rakyat","Kertas Putih 6724","Manifesto Kemerdekaan"],a:0,e:"Parti Perikatan menyuarakan cadangan melalui memorandum yang dinamakan Testamen Amanah Politik Perikatan."},
+ {s:"Dua Majlis Mesyuarat dalam parlimen yang dibentuk ialah:",o:["Dewan Negara dan Dewan Rakyat","Majlis Raja-Raja dan Majlis Khas","Majlis Eksekutif dan Majlis Perundangan","Dewan Undangan Negeri dan Dewan Rakyat"],a:0,e:"Sebuah parlimen dengan dua Majlis Mesyuarat, iaitu Dewan Negara dan Dewan Rakyat dibentuk."},
+ {s:"Tokoh Parti Negara yang menolak syarat kewarganegaraan yang longgar ialah:",o:["Dato' Onn Jaafar","Dr. Burhanuddin al-Helmi","Tan Cheng Lock","Tunku Abdul Rahman"],a:0,e:"Dato' Onn Jaafar dari Parti Negara menolak syarat kewarganegaraan yang longgar."},
+ {s:"Draf Perlembagaan dibentangkan dan dibahaskan dalam Majlis Perundangan Persekutuan pada:",o:["10 Julai 1957 hingga 11 Julai 1957","27 Ogos 1957","5 Ogos 1957","31 Ogos 1957"],a:0,e:"Draf dibawa ke Majlis Perundangan Persekutuan untuk dibentangkan dan dibahaskan pada 10 Julai 1957 hingga 11 Julai 1957."},
+ {s:"Draf Perlembagaan diluluskan oleh Majlis Perundangan Persekutuan pada:",o:["27 Ogos 1957","5 Ogos 1957","31 Ogos 1957","11 Julai 1957"],a:0,e:"Draf Perlembagaan diluluskan oleh Majlis Perundangan Persekutuan pada 27 Ogos 1957."},
+ {s:"Perlembagaan Persekutuan Tanah Melayu 1957 berkuat kuasa secara rasminya pada:",o:["5 Ogos 1957","27 Ogos 1957","31 Ogos 1957","17 September 1957"],a:2,e:"Perlembagaan Persekutuan Tanah Melayu 1957 berkuat kuasa secara rasminya pada 31 Ogos 1957."},
+ {s:"Perjanjian Persekutuan Tanah Melayu ditandatangani pada:",o:["5 Ogos 1957","27 Ogos 1957","31 Ogos 1957","6 Februari 1956"],a:0,e:"Perjanjian Persekutuan Tanah Melayu telah ditandatangani pada 5 Ogos 1957 di King's House, Kuala Lumpur."},
+ {s:"Wakil Queen Elizabeth II yang menandatangani Perjanjian Persekutuan Tanah Melayu ialah:",o:["Sir Donald MacGillivray","Duke of Gloucester","Lord Reid","Oliver Lyttelton"],a:0,e:"Perjanjian ditandatangani antara Raja-raja Melayu dengan Sir Donald MacGillivray (wakil Queen Elizabeth II)."},
+ {s:"Menurut inti pati Perjanjian Persekutuan Tanah Melayu 1957, kewarganegaraan boleh diperoleh melalui tiga cara, iaitu penguatkuasaan undang-undang, pendaftaran dan:",o:["Naturalisasi","Jus sanguinis","Pewarisan","Perkahwinan"],a:0,e:"Kewarganegaraan diberikan melalui tiga cara: penguatkuasaan undang-undang, memohon didaftarkan sebagai rakyat, dan memohon menukar kewarganegaraan atau naturalisasi."}
+ ]
+},
+{
+ t:"Pemasyhuran Kemerdekaan",
+ q:[
+ {s:"Menurut modul, maksud \"merdeka\" ialah bebas daripada sebarang cengkaman kuasa asing dan:",o:["Bebas menentukan pemerintahan dan hala tuju negara","Bebas daripada kemiskinan","Bebas daripada perhambaan","Bebas bersuara sahaja"],a:0,e:"Merdeka bermaksud bebas daripada sebarang cengkaman kuasa asing serta bebas menentukan pemerintahan dan hala tuju negara."},
+ {s:"Tokoh yang mengaitkan perjuangan menghadapi penjajah dengan semangat kebangsaan (jinsiyyah) dan cinta akan tanah air (wataniyyah) ialah:",o:["Rashid Rida","Sayyid Jamal al-Din al-Afghani","Mahatma Gandhi","Soekarno"],a:1,e:"Sayyid Jamal al-Din al-Afghani menyatakan perjuangan menghadapi penjajah hendaklah disertai semangat kebangsaan (jinsiyyah) dan cinta akan tanah air yang merdeka (wataniyyah)."},
+ {s:"Lagu Negaraku berasal daripada lagu:",o:["Terang Bulan","Bunga Raya","Melayu Raya","Selamat Sultan"],a:0,e:"Lagu Negaraku berasal daripada lagu Terang Bulan, iaitu lagu negeri Perak."},
+ {s:"Bendera Persekutuan Tanah Melayu direka bentuk oleh:",o:["Mohamed Hamzah","Tahir Abdul Majid","Ismail Bontak","Sardon Jubir"],a:0,e:"Bendera Persekutuan Tanah Melayu direka bentuk oleh Mohamed Hamzah dan mula dikibarkan secara rasmi pada 26 Mei 1950."},
+ {s:"Penggunaan Jata Negara diperkenankan oleh Raja-raja Melayu pada:",o:["26 Mei 1950","30 Mei 1957","31 Ogos 1957","5 Ogos 1957"],a:1,e:"Penggunaan Jata Negara diperkenankan oleh Raja-raja Melayu pada 30 Mei 1957."},
+ {s:"Bunga raya dipilih oleh Tunku Abdul Rahman sebagai bunga kebangsaan berdasarkan:",o:["Pendapat rakyat","Cadangan Raja-raja Melayu","Keputusan Parlimen British","Cadangan Suruhanjaya Reid"],a:0,e:"Bunga raya dipilih oleh Tunku Abdul Rahman sebagai bunga kebangsaan berdasarkan pendapat rakyat."},
+ {s:"Permulaan sambutan kemerdekaan diraikan pada malam 30 Ogos 1957 di:",o:["Padang Kelab Selangor","Stadium Merdeka","Istana Negara","Padang Bandar Diraja"],a:0,e:"Permulaan sambutan diraikan pada malam 30 Ogos 1957 di Padang Kelab Selangor."},
+ {s:"Pada 10:30 malam, 300 orang pemuda membentuk perbarisan kehormat yang diketuai oleh:",o:["Sardon Jubir","Ismail Bontak","Tahir Abdul Majid","Abdul Majid Othman"],a:1,e:"10:30 malam — 300 orang pemuda membentuk perbarisan kehormat yang diketuai oleh Ismail Bontak."},
+ {s:"Bendera Union Jack diturunkan pada 12:00 tengah malam oleh:",o:["Tahir Abdul Majid","Sardon Jubir","Ismail Bontak","Abdul Majid Othman"],a:0,e:"Bendera Union Jack diturunkan oleh Tahir Abdul Majid dengan diiringi lagu God Save The Queen."},
+ {s:"Sorakan \"Merdeka\" pada detik 12:00 tengah malam dilaungkan sebanyak:",o:["3 kali","5 kali","7 kali","101 kali"],a:2,e:"Sorakan \"Merdeka\" dilaungkan sebanyak 7 kali dan Tunku Abdul Rahman memberikan tabik hormat semasa bendera dinaikkan."},
+ {s:"Rantai emas yang berukir peta Semenanjung Tanah Melayu dikalungkan ke leher Tunku Abdul Rahman oleh:",o:["Sardon Jubir","Abdul Majid Othman","Ismail Bontak","Tahir Abdul Majid"],a:0,e:"Rantai emas tersebut dikalungkan oleh Sardon Jubir ke leher Tunku, diikuti laungan \"Bapa Kemerdekaan Tanah Air\" sebanyak tiga kali."},
+ {s:"Majlis pada malam 30 Ogos 1957 diakhiri pada 12:55 tengah malam dengan bacaan doa selamat oleh:",o:["Ustaz Hassan Azhari","Tuan Haji Massood Hayati","Sardon Jubir","Ismail Bontak"],a:1,e:"12:55 tengah malam — majlis diakhiri dengan bacaan doa selamat oleh Tuan Haji Massood Hayati."},
+ {s:"Upacara sambutan kemerdekaan pada pagi 31 Ogos 1957 diadakan di:",o:["Stadium Merdeka, Kuala Lumpur","Padang Kelab Selangor","Istana Negara","Dataran Merdeka"],a:0,e:"Pada pagi 31 Ogos 1957, di Stadium Merdeka, Kuala Lumpur, upacara sambutan kemerdekaan diadakan dengan gilang gemilang."},
+ {s:"Surat Perlembagaan Serahan Kuasa diserahkan kepada Tunku Abdul Rahman oleh:",o:["Duke of Gloucester","Sir Donald MacGillivray","Queen Elizabeth II","Lord Reid"],a:0,e:"Duke of Gloucester yang mewakili kerajaan British memberikan ucapan dan menyerahkan Surat Perlembagaan Serahan Kuasa kepada Tunku Abdul Rahman."},
+ {s:"Laungan azan pada upacara di Stadium Merdeka dilakukan oleh:",o:["Ustaz Hassan Azhari","Tuan Haji Massood Hayati","Sardon Jubir","Ismail Bontak"],a:0,e:"Laungan azan oleh Ustaz Hassan Azhari menandakan rasa kesyukuran terhadap kemerdekaan negara kita."},
+ {s:"Bilangan das tembakan yang dilepaskan menandakan Persekutuan Tanah Melayu merdeka dan berdaulat ialah:",o:["21 das","51 das","101 das","121 das"],a:2,e:"Sebanyak 101 das tembakan dilepaskan menandakan Persekutuan Tanah Melayu menjadi sebuah negara yang merdeka dan berdaulat."},
+ {s:"Perjanjian pertahanan antara negara kita dengan Britain yang dimeterai pada tahun 1957 ialah:",o:["Anglo Malayan Defence Agreement (AMDA)","Perjanjian Pertahanan dan Bantuan Bersama","Piagam Atlantik","Perjanjian Versailles"],a:0,e:"Perjanjian pertahanan yang dinamakan Anglo Malayan Defence Agreement (AMDA) dimeterai pada 1957."},
+ {s:"Negara kita diterima menjadi ahli Pertubuhan Bangsa-Bangsa Bersatu (PBB) yang ke-82 pada:",o:["31 Ogos 1957","17 September 1957","5 Ogos 1957","26 Januari 1959"],a:1,e:"Negara kita diterima menjadi ahli PBB yang ke-82 pada 17 September 1957."},
+ {s:"Dewan Bahasa dan Pustaka ditubuhkan pada 22 Jun 1956 di:",o:["Kuala Lumpur","Johor Bahru","Melaka","Pulau Pinang"],a:1,e:"DBP ditubuhkan pada 22 Jun 1956 di Johor Bahru sebagai sebuah jabatan di bawah Kementerian Pelajaran."},
+ {s:"Rancangan Buku Merah yang dilancarkan pada 25 Januari 1961 melibatkan pemantauan rekod yang diletakkan di:",o:["Bilik Gerakan Kemajuan Negara","Majlis Pembangunan Luar Bandar","Kementerian Pembangunan Luar Bandar","Lembaga Kemajuan Tanah Persekutuan"],a:0,e:"Pemantauan dan maklum balas berdasarkan rekod dalam buku tersebut diletakkan di dalam Bilik Gerakan Kemajuan Negara."}
+ ]
+}
+];
+/* ============================================================
+   SIMPANAN TEMPATAN
+   ============================================================ */
+const KEY="smkduma_sej_t4_v2";
+let me={nama:"",kelas:""};
+let mem={passed:[],best:{},cuba:{}};
+let antrian=[];   // rekod belum berjaya dihantar
+
+function load(){
+  try{
+    const r=JSON.parse(localStorage.getItem(KEY)||"{}");
+    if(r.me)me=r.me;
+    if(r.mem)mem=r.mem;
+    if(r.antrian)antrian=r.antrian;
+  }catch(e){}
+  mem.passed=mem.passed||[]; mem.best=mem.best||{}; mem.cuba=mem.cuba||{};
+}
+function save(){
+  try{localStorage.setItem(KEY,JSON.stringify({me,mem,antrian}));}catch(e){}
+}
+const unlocked=i=>i===0||mem.passed.includes(i-1);
+
+/* ============================================================
+   PENYEGERAKAN GOOGLE SHEETS
+   ============================================================ */
+const syncChip=document.getElementById('syncChip');
+function chip(cls,txt){syncChip.className='sync '+cls;syncChip.textContent=txt;}
+
+async function apiPost(payload){
+  if(!API_URL) throw new Error('no-api');
+  const r=await fetch(API_URL,{
+    method:'POST',
+    // text/plain elak preflight CORS pada Apps Script
+    headers:{'Content-Type':'text/plain;charset=utf-8'},
+    body:JSON.stringify(payload)
+  });
+  const d=await r.json();
+  if(!d.ok) throw new Error(d.error||'ralat');
+  return d;
+}
+async function apiGet(params){
+  if(!API_URL) throw new Error('no-api');
+  const u=API_URL+(API_URL.includes('?')?'&':'?')+new URLSearchParams(params);
+  const r=await fetch(u);
+  const d=await r.json();
+  if(!d.ok) throw new Error(d.error||'ralat');
+  return d;
+}
+
+/* Hantar semula rekod tertunggak */
+async function flush(){
+  if(!API_URL||!antrian.length)return;
+  chip('wait','Menghantar…');
+  const baki=[];
+  for(const rec of antrian){
+    try{ await apiPost(rec); }catch(e){ baki.push(rec); }
+  }
+  antrian=baki; save();
+  chip(baki.length?'off':'on', baki.length? baki.length+' rekod tertunggak':'Tersambung');
+}
+
+/* Hantar keputusan satu cubaan */
+async function hantar(rec){
+  if(!API_URL){chip('off','Mod luar talian');return;}
+  chip('wait','Menghantar…');
+  try{
+    await apiPost(rec);
+    chip('on','Markah dihantar');
+  }catch(e){
+    antrian.push(rec); save();
+    chip('off','Disimpan — akan dihantar semula');
+  }
+}
+
+/* Ambil kemajuan pelajar dari Sheets (kekal walaupun tukar peranti) */
+async function tarikKemajuan(){
+  if(!API_URL)return;
+  try{
+    const d=await apiGet({action:'saya',nama:me.nama,kelas:me.kelas});
+    if(d.data){
+      const s=d.data;
+      // gabung: ambil skor tertinggi antara server dan tempatan
+      for(let i=0;i<10;i++){
+        const sv=s.best[i]||0, lc=mem.best[i]||0;
+        const t=Math.max(sv,lc);
+        if(t>0)mem.best[i]=t;
+        if(t===20&&!mem.passed.includes(i))mem.passed.push(i);
+      }
+      mem.passed.sort((a,b)=>a-b);
+      save();
+    }
+    chip('on','Tersambung');
+  }catch(e){
+    chip('off','Luar talian');
+  }
+}
+
+/* ============================================================
+   GATE
+   ============================================================ */
+const pgGate=document.getElementById('pgGate');
+const pgApp=document.getElementById('pgApp');
+const trackbar=document.getElementById('trackbar');
+const inNama=document.getElementById('inNama');
+const inKelas=document.getElementById('inKelas');
+
+/* isi dropdown kelas */
+inKelas.innerHTML='<option value="">— Pilih kelas —</option>';
+KELAS.forEach(k=>{const o=document.createElement('option');o.value=k;o.textContent=k;inKelas.appendChild(o);});
+
+/* nama bergantung pada kelas yang dipilih */
+function isiNama(kelas,pilih){
+  inNama.innerHTML='';
+  if(!kelas){
+    inNama.innerHTML='<option value="">— Pilih kelas dahulu —</option>';
+    inNama.disabled=true; return;
+  }
+  inNama.disabled=false;
+  inNama.innerHTML='<option value="">— Pilih nama —</option>';
+  (MURID[kelas]||[]).forEach(n=>{
+    const o=document.createElement('option');o.value=n;o.textContent=n;inNama.appendChild(o);
+  });
+  if(pilih)inNama.value=pilih;
+}
+isiNama('');
+inKelas.onchange=()=>isiNama(inKelas.value);
+
+document.getElementById('goBtn').onclick=()=>{
+  if(!inKelas.value){alert('Sila pilih kelas anda.');inKelas.focus();return;}
+  if(!inNama.value){alert('Sila pilih nama anda daripada senarai.');inNama.focus();return;}
+  me={nama:inNama.value,kelas:inKelas.value};
+  save(); masuk();
+};
+
+document.getElementById('switchBtn').onclick=()=>{
+  if(!confirm('Tukar nama/kelas? Rekod anda di Google Sheets kekal tersimpan.'))return;
+  me={nama:"",kelas:""}; mem={passed:[],best:{},cuba:{}}; save();
+  pgApp.classList.remove('on'); pgGate.classList.add('on');
+  trackbar.style.display='none';
+  inKelas.value=''; isiNama('');
+};
+
+async function masuk(){
+  pgGate.classList.remove('on');
+  pgApp.classList.add('on');
+  trackbar.style.display='block';
+  document.getElementById('who').innerHTML=`<b>${me.nama}</b> &middot; ${me.kelas}`;
+  chip(API_URL?'wait':'off',API_URL?'Menyemak…':'Mod luar talian');
+  renderMenu();
+  await tarikKemajuan();
+  renderMenu();
+  await flush();
+}
+
+/* ============================================================
+   MENU BAB
+   ============================================================ */
+const grid=document.getElementById('grid');
+const pips=document.getElementById('pips');
+const progText=document.getElementById('progText');
+
+function renderMenu(){
+  grid.innerHTML='';
+  BANK.forEach((b,i)=>{
+    const open=unlocked(i), pass=mem.passed.includes(i), best=mem.best[i];
+    const c=document.createElement('div');
+    c.className='card '+(pass?'passed ':'')+(open&&!pass?'active ':'')+(open?'open':'locked');
+    c.innerHTML=`
+      <div class="num">Bab ${i+1}</div>
+      <h3>${b.t}</h3>
+      ${best!==undefined?`<div class="best">Skor terbaik: ${best}/20 &middot; ${mem.cuba[i]||0} cubaan</div>`:''}
+      <div class="meta">20 soalan objektif</div>
+      <span class="state ${pass?'pass':open?'go':'lock'}">${pass?'Lulus 20/20':open?'Mula kuiz':'Kunci — lulus Bab '+i+' dahulu'}</span>`;
+    if(open)c.onclick=()=>startQuiz(i);
+    grid.appendChild(c);
+  });
+  pips.innerHTML='';
+  BANK.forEach((_,i)=>{
+    const p=document.createElement('div');
+    p.className='pip'+(mem.passed.includes(i)?' done':'');
+    pips.appendChild(p);
+  });
+  progText.textContent=`${mem.passed.length}/10 bab lulus`;
+}
+
+/* ============================================================
+   TAB
+   ============================================================ */
+document.querySelectorAll('.tab').forEach(t=>{
+  t.onclick=()=>{
+    document.querySelectorAll('.tab').forEach(x=>x.classList.remove('sel'));
+    t.classList.add('sel');
+    const bab=t.dataset.tab==='bab';
+    document.getElementById('tabBab').style.display=bab?'block':'none';
+    document.getElementById('tabPapan').style.display=bab?'none':'block';
+    if(!bab)muatPapan();
+  };
+});
+
+/* ============================================================
+   KUIZ
+   ============================================================ */
+const menu=document.getElementById('menu');
+const quiz=document.getElementById('quiz');
+const qBody=document.getElementById('qBody');
+const qFoot=document.getElementById('qFoot');
+const resultEl=document.getElementById('result');
+const qText=document.getElementById('qText');
+const qOpts=document.getElementById('qOpts');
+const qFb=document.getElementById('qFb');
+const qCount=document.getElementById('qCount');
+const qScore=document.getElementById('qScore');
+const qFill=document.getElementById('qFill');
+const nextBtn=document.getElementById('nextBtn');
+
+let bab=0,list=[],idx=0,betul=0,salah=[],lock=false,mula=0;
+const shuffle=a=>{const x=a.slice();for(let i=x.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]];}return x;};
+
+function startQuiz(i){
+  bab=i;
+  list=shuffle(BANK[i].q).map(q=>{
+    const pairs=q.o.map((t,k)=>({t,ok:k===q.a}));
+    const mixed=shuffle(pairs);
+    return {s:q.s,o:mixed.map(p=>p.t),a:mixed.findIndex(p=>p.ok),e:q.e};
+  });
+  idx=0;betul=0;salah=[];lock=false;mula=Date.now();
+  document.getElementById('qTag').textContent='Bab '+(i+1);
+  document.getElementById('qTitle').textContent=BANK[i].t;
+  menu.style.display='none';
+  quiz.classList.add('on');
+  resultEl.classList.remove('on');
+  qBody.style.display='block';qFoot.style.display='flex';
+  window.scrollTo({top:0});
+  showQ();
+}
+
+function showQ(){
+  const q=list[idx];
+  lock=false;
+  qCount.textContent=`Soalan ${idx+1} / 20`;
+  qText.textContent=q.s;
+  qScore.textContent=`Betul: ${betul}`;
+  qFill.style.width=(idx/20*100)+'%';
+  qFb.className='fb';qFb.innerHTML='';
+  nextBtn.disabled=true;
+  nextBtn.textContent=idx===19?'Lihat keputusan':'Soalan seterusnya';
+  qOpts.innerHTML='';
+  q.o.forEach((t,k)=>{
+    const b=document.createElement('button');
+    b.className='opt';
+    b.innerHTML=`<b>${'ABCD'[k]}</b><span>${t}</span>`;
+    b.onclick=()=>pick(k,b);
+    qOpts.appendChild(b);
+  });
+}
+
+function pick(k,btn){
+  if(lock)return;lock=true;
+  const q=list[idx], kids=[...qOpts.children];
+  kids.forEach(c=>c.disabled=true);
+  kids[q.a].classList.add('right');
+  if(k===q.a){
+    betul++;
+    qFb.className='fb on good';
+    qFb.innerHTML='<strong>Betul</strong>'+q.e;
+  }else{
+    btn.classList.add('wrong');
+    salah.push({s:q.s,j:q.o[q.a],e:q.e});
+    qFb.className='fb on bad';
+    qFb.innerHTML='<strong>Salah</strong>Jawapan betul: <b>'+q.o[q.a]+'</b>. '+q.e;
+  }
+  qScore.textContent=`Betul: ${betul}`;
+  nextBtn.disabled=false;
+  qFb.scrollIntoView({block:'nearest',behavior:'smooth'});
+}
+
+nextBtn.onclick=()=>{
+  if(idx<19){idx++;showQ();window.scrollTo({top:0,behavior:'smooth'});}
+  else finish();
+};
+
+function finish(){
+  qFill.style.width='100%';
+  qBody.style.display='none';qFoot.style.display='none';
+  const win=betul===20;
+  const masa=Math.round((Date.now()-mula)/1000);
+
+  mem.cuba[bab]=(mem.cuba[bab]||0)+1;
+  if(mem.best[bab]===undefined||betul>mem.best[bab])mem.best[bab]=betul;
+  if(win&&!mem.passed.includes(bab)){mem.passed.push(bab);mem.passed.sort((a,b)=>a-b);}
+  save();
+
+  hantar({
+    nama:me.nama, kelas:me.kelas,
+    bab:bab+1, tajuk:BANK[bab].t,
+    skor:betul, lulus:win?'YA':'TIDAK',
+    cubaan:mem.cuba[bab], masa:masa
+  });
+
+  const last=bab===9;
+  let html=`
+    <div class="ring ${win?'win':''}">
+      <div class="big">${betul}/20</div>
+      <div class="small">${win?'SEMPURNA':'BELUM LULUS'}</div>
+    </div>
+    <h2>${win?'Tahniah! Bab '+(bab+1)+' selesai.':'Belum cukup — cuba lagi.'}</h2>
+    <p>${win
+      ? (last?'Anda telah menamatkan kesemua 10 bab. Syabas!':'Bab '+(bab+2)+' kini terbuka.')
+      : 'Syarat lulus ialah 20/20. Semak jawapan yang salah di bawah, kemudian ulang kuiz ini.'}
+      <br><span class="kls">Cubaan ke-${mem.cuba[bab]} &middot; ${Math.floor(masa/60)} min ${masa%60} saat</span></p>
+    <div class="actions">
+      <button class="btn" id="againBtn">${win?'Ulang kuiz ini':'Cuba lagi'}</button>
+      ${win&&!last?'<button class="btn gold" id="nextBabBtn">Mula Bab '+(bab+2)+'</button>':''}
+      <button class="btn ghost" id="backBtn">Kembali ke senarai bab</button>
+    </div>`;
+  if(salah.length){
+    html+='<div class="wronglist"><h4>Semak semula '+salah.length+' soalan ini</h4>';
+    salah.forEach(w=>{html+=`<div class="wrongitem">${w.s}<em>Jawapan: ${w.j} — ${w.e}</em></div>`;});
+    html+='</div>';
+  }
+  resultEl.innerHTML=html;
+  resultEl.classList.add('on');
+  window.scrollTo({top:0,behavior:'smooth'});
+  document.getElementById('againBtn').onclick=()=>startQuiz(bab);
+  document.getElementById('backBtn').onclick=toMenu;
+  const nb=document.getElementById('nextBabBtn');
+  if(nb)nb.onclick=()=>startQuiz(bab+1);
+  renderMenu();
+}
+
+function toMenu(){
+  quiz.classList.remove('on');
+  resultEl.classList.remove('on');
+  menu.style.display='block';
+  renderMenu();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+document.getElementById('quitBtn').onclick=()=>{
+  if(confirm('Keluar daripada kuiz ini? Cubaan sekarang tidak akan direkodkan.'))toMenu();
+};
+
+/* ============================================================
+   PAPAN SKOR
+   ============================================================ */
+const boardBody=document.getElementById('boardBody');
+const boardSub=document.getElementById('boardSub');
+const boardNote=document.getElementById('boardNote');
+const filters=document.getElementById('filters');
+let semua=[], tapis='SAYA';
+
+function chipFilters(){
+  const senarai=['SEMUA','SAYA',...KELAS];
+  filters.innerHTML='';
+  senarai.forEach(k=>{
+    const b=document.createElement('button');
+    b.className='chip'+(k===tapis?' sel':'');
+    b.textContent = k==='SAYA' ? 'Kelas saya ('+me.kelas+')' : k==='SEMUA' ? 'Semua kelas' : k;
+    b.onclick=()=>{tapis=k;chipFilters();lukisPapan();};
+    filters.appendChild(b);
+  });
+}
+
+async function muatPapan(){
+  chipFilters();
+  if(!API_URL){
+    boardBody.innerHTML='';
+    boardSub.textContent='Papan skor belum diaktifkan';
+    boardNote.textContent='Cikgu perlu menampal URL Google Apps Script pada pemboleh ubah API_URL dalam fail index.html.';
+    return;
+  }
+  boardSub.textContent='Memuatkan…';
+  try{
+    const d=await apiGet({action:'papan'});
+    semua=d.data||[];
+    boardSub.textContent=semua.length+' pelajar telah mendaftar markah';
+    boardNote.textContent='Susunan: bilangan bab lulus → jumlah skor terbaik → jumlah cubaan (lebih sedikit lebih baik).';
+    lukisPapan();
+    chip('on','Tersambung');
+  }catch(e){
+    boardBody.innerHTML='<tr><td colspan="7" class="empty">Tidak dapat memuatkan papan skor. Semak sambungan internet.</td></tr>';
+    boardSub.textContent='Gagal memuatkan';
+    chip('off','Luar talian');
+  }
+}
+document.getElementById('refreshBtn').onclick=muatPapan;
+
+function lukisPapan(){
+  /* mula dengan senarai penuh kelas, supaya murid yang belum jawab pun kelihatan */
+  const peta={};
+  KELAS.forEach(k=>{
+    MURID[k].forEach(n=>{
+      peta[(n+'|'+k).toUpperCase()]={nama:n,kelas:k,lulus:0,jumlah:0,cubaan:0};
+    });
+  });
+  semua.forEach(r=>{
+    const kunci=(r.nama+'|'+r.kelas).toUpperCase();
+    peta[kunci]=Object.assign(peta[kunci]||{nama:r.nama,kelas:r.kelas},r);
+  });
+
+  let rows=Object.values(peta);
+  if(tapis==='SAYA')rows=rows.filter(r=>r.kelas===me.kelas);
+  else if(tapis!=='SEMUA')rows=rows.filter(r=>r.kelas===tapis);
+
+  rows.sort((a,b)=> b.lulus-a.lulus || b.jumlah-a.jumlah
+    || (a.cubaan===0)-(b.cubaan===0) || a.cubaan-b.cubaan
+    || a.nama.localeCompare(b.nama));
+
+  if(!rows.length){
+    boardBody.innerHTML='<tr><td colspan="7" class="empty">Belum ada rekod untuk tapisan ini.</td></tr>';
+    return;
+  }
+  boardBody.innerHTML=rows.map((r,i)=>{
+    const aku = r.nama===me.nama && r.kelas===me.kelas;
+    const pct = Math.round(r.lulus/10*100);
+    const mula = r.cubaan>0;
+    return `<tr class="${aku?'me':''}">
+      <td class="rank ${mula&&i<3?'top':''}">${i+1}</td>
+      <td class="nm">${r.nama}${aku?' <span class="kls">(anda)</span>':''}</td>
+      <td class="kls">${r.kelas}</td>
+      <td><div class="bar"><i style="width:${pct}%"></i></div></td>
+      <td>${r.lulus}/10</td>
+      <td>${mula?r.jumlah+'/200':'<span class="kls">Belum mula</span>'}</td>
+      <td>${r.cubaan}</td>
+    </tr>`;
+  }).join('');
+}
+
+/* ============================================================
+   MULA
+   ============================================================ */
+load();
+if(me.nama && MURID[me.kelas] && MURID[me.kelas].indexOf(me.nama)>-1){
+  inKelas.value=me.kelas; isiNama(me.kelas,me.nama); masuk();
+}else{
+  me={nama:"",kelas:""}; save();
+  pgGate.classList.add('on');
+}
+</script>
+</body>
+</html>
